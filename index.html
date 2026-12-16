@@ -62,7 +62,7 @@ html.gliding{scroll-snap-type:none;scroll-behavior:auto}
 @keyframes openSky{from{transform:translateX(0) scale(1.35)}to{transform:translateX(var(--out,-105%));opacity:0}}
 header{justify-content:space-between;position:relative;z-index:6;height:clamp(82px,11vh,112px);flex:none}
 .logo{gap:8px;font-size:29px;font-weight:600}
-.logo svg{width:42px;height:42px}
+.logo svg{width:42px;height:42px;flex-shrink:0}
 nav{gap:clamp(20px,2.7vw,46px);font-size:15px;font-weight:600}
 nav a{position:relative;padding:9px 0}
 nav a:after{content:"";position:absolute;inset:auto 0 3px;height:5px;background:var(--green);border-radius:100%;clip-path:polygon(0 45%,39% 0,100% 24%,92% 54%,44% 68%,9% 100%);transform:scaleX(0);transition:.32s}
@@ -618,7 +618,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <main>
 <section class="hero" id="beranda" aria-label="Perkenalan">
  <header class="wrap row">
-  <a href="#beranda" class="logo row"><svg aria-hidden="true"><use href="#foliage"/></svg>Renaldi.</a>
+  <a href="#beranda" class="logo row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke="#23382e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffdb42" style="fill:#ffdb42;stroke:#23382e" d="M26 12Q17 6 22 2q10 0 14 9Q42 4 47 5l-4 9c13 4 18 16 14 28-3 12-24 16-37 11C4 48 1 30 12 20q5-5 14-8Z"/><path fill="#30684d" style="fill:#30684d;stroke:#23382e" d="m40 53 9-1 6 9-9 1Z"/><path fill="#549263" style="fill:#549263;stroke:#23382e" d="M13 49q19 9 39-1l-1 9q-19 9-37 0Z"/><g fill="#fff3a1" stroke-width="3.5"><circle style="fill:#fff3a1;stroke:#23382e" cx="20" cy="30" r="10"/><circle style="fill:#fff3a1;stroke:#23382e" cx="44" cy="30" r="10"/><path fill="none" style="fill:none;stroke:#23382e" d="M30 29q2-2 4 0M6 28h4m44 0 4-1"/></g><g fill="#23382e" stroke="none"><ellipse style="fill:#23382e;stroke:none" cx="21" cy="31" rx="2.5" ry="3.5"/><ellipse style="fill:#23382e;stroke:none" cx="43" cy="31" rx="2.5" ry="3.5"/></g><path fill="#ff8b24" style="fill:#ff8b24;stroke:#23382e" d="M27 40q5-4 10 0 12 3 7 8-12 7-23-1-5-4 1-5Z"/><path fill="none" style="fill:none;stroke:#23382e" stroke-width="2" d="M25 46q8 2 16-1"/></g></svg>Renaldi.</a>
   <nav class="row" id="nav" aria-label="Navigasi utama">
    <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#keahlian">Keahlian</a><a href="#project">Project</a><a href="#kontak">Kontak</a>
   </nav>
