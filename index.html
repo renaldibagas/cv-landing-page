@@ -2,6 +2,7 @@
 <html lang="id" class="full-motion">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20stroke%3D%22%2323382e%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23ffdb42%22%20d%3D%22M26%2012Q17%206%2022%202q10%200%2014%209Q42%204%2047%205l-4%209c13%204%2018%2016%2014%2028-3%2012-24%2016-37%2011C4%2048%201%2030%2012%2020q5-5%2014-8Z%22%2F%3E%3Cpath%20fill%3D%22%2330684d%22%20d%3D%22m40%2053%209-1%206%209-9%201Z%22%2F%3E%3Cpath%20fill%3D%22%23549263%22%20d%3D%22M13%2049q19%209%2039-1l-1%209q-19%209-37%200Z%22%2F%3E%3Cg%20fill%3D%22%23fff3a1%22%20stroke-width%3D%223.5%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2230%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2230%22%20r%3D%2210%22%2F%3E%3Cpath%20fill%3D%22none%22%20d%3D%22M30%2029q2-2%204%200M6%2028h4m44%200%204-1%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2323382e%22%20stroke%3D%22none%22%3E%3Cellipse%20cx%3D%2221%22%20cy%3D%2231%22%20rx%3D%222.5%22%20ry%3D%223.5%22%2F%3E%3Cellipse%20cx%3D%2243%22%20cy%3D%2231%22%20rx%3D%222.5%22%20ry%3D%223.5%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23ff8b24%22%20d%3D%22M27%2040q5-4%2010%200%2012%203%207%208-12%207-23-1-5-4%201-5Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke-width%3D%222%22%20d%3D%22M25%2046q8%202%2016-1%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Portofolio Renaldi Bagas Raditya, Junior Web Developer. Jelajahi Mangrove GO, The Portal dan LazyStudy.">
 <title>Renaldi Bagas Raditya · Junior Web Developer</title>
@@ -627,7 +628,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <svg class="icon moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
     <svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
    </button>
-   <a class="btn" href="#kontak">Hubungi Saya <svg class="icon"><use href="#out"/></svg></a>
+   <a class="btn" href="https://wa.me/6289652646027">Hubungi Saya <svg class="icon"><use href="#out"/></svg></a>
    <button class="round" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
  </header>
@@ -826,8 +827,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 <script>
 'use strict';
-// DATA KONTAK — Isi dengan nomor internasional 62… tanpa + atau spasi.
-const whatsapp = '';
+// DATA KONTAK — Nomor internasional tanpa + atau spasi.
+const whatsapp = '6289652646027';
 const github = 'https://github.com/renaldibagas/';
 const projects = [
   {
@@ -921,7 +922,7 @@ document.addEventListener('keydown',event => {
   }
 });
 const form = $('#message');
-$('#hint').textContent = whatsapp ? 'Periksa draf sebelum mengirim di WhatsApp.' : 'Nomor belum tersedia. Pilih penerima di WhatsApp atau hubungi saya lewat LinkedIn.';
+$('#hint').textContent = 'Periksa draf sebelum mengirim di WhatsApp.';
 form.oninput = event => event.target.setCustomValidity('');
 form.onsubmit = event => {
   event.preventDefault();
