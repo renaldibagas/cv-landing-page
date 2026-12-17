@@ -1,0 +1,2259 @@
+<!doctype html>
+<html lang="id" class="full-motion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Softscape Deco — Katalog perabotan, hiasan ruang, perlengkapan dapur, dan aroma rumah bergaya Lembah Angin. Cari produk dan pesan langsung via WhatsApp.">
+<title>Softscape Deco · Katalog Dekorasi &amp; Rumah Hangat</title>
+<link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-softscape.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./assets/logo-duck-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<script>
+// Sinkronkan tema dan preferensi gerak sebelum render pertama agar tidak berkedip.
+(function(){
+  try {
+    var savedTheme = localStorage.getItem('lembah-theme');
+    if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+    var savedMotion = localStorage.getItem('lembah-motion');
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (savedMotion === 'reduced' || (savedMotion === null && prefersReduced)) {
+      document.documentElement.classList.remove('full-motion');
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+/* Token Lembah Angin — selaras dengan portofolio index.html */
+:root {
+  --paper: #fff9eb;
+  --vellum: #fff9e9;
+  --panel: #fffdf6;
+  --ink: #183930;
+  --green: #246350;
+  --green-hover: #1d5141;
+  --muted: #43584d;
+  --faint: #e9eddc;
+  --line: #254c3824;
+  --page-edge: #d8c9a5;
+  --gold: #d99024;
+  --art-gold: #bc914e;
+  --art-leaf: #779269;
+  --danger: #a63a2b;
+  --danger-bg: #fbece8;
+  --img-outline: oklch(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px #182d230d, 0 4px 12px #182d230f;
+  --shadow-md: 0 2px 6px #182d2310, 0 14px 32px #182d2318;
+  --shadow-lg: 0 8px 24px #10241b1f, 0 24px 60px #10241b29;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --hand: 'Caveat', cursive;
+  --wide: min(92%, 1180px);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  color-scheme: light;
+}
+
+:root.dark {
+  --paper: #102923;
+  --vellum: #16332b;
+  --panel: #1b3d33;
+  --ink: #f6f4e8;
+  --green: #90dcb4;
+  --green-hover: #a8e6c6;
+  --muted: #c2d4c9;
+  --faint: #21463a;
+  --line: #cdffdb26;
+  --page-edge: #3e5b4c;
+  --gold: #ffce75;
+  --art-gold: #d5b475;
+  --art-leaf: #7a9d7e;
+  --danger: #f59c8e;
+  --danger-bg: #3b1f1c;
+  --img-outline: oklch(1 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px #05110d40, 0 4px 14px #05110d55;
+  --shadow-md: 0 4px 10px #05110d50, 0 16px 36px #05110d66;
+  --shadow-lg: 0 10px 28px #02080675, 0 28px 64px #02080688;
+  color-scheme: dark;
+}
+
+/* Matikan transisi sesaat saat ganti tema agar warna tidak meleber */
+.no-transitions *,
+.no-transitions *::before,
+.no-transitions *::after {
+  transition: none !important;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3, .brand-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+::selection { background: #ffdd90; color: #183930; }
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.wrap { width: var(--wide); margin-inline: auto; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Indikator progres gulir tipis di tepi atas */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--green);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Header */
+.site-header {
+  position: relative;
+  z-index: 30;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 74px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--page-edge);
+  background: var(--vellum);
+  flex-shrink: 0;
+}
+.brand-text { display: flex; flex-direction: column; gap: 1px; }
+.brand-name { font-size: 21px; line-height: 1; }
+.brand-name::after { content: "."; color: var(--gold); }
+.brand-sub { font-size: 12px; color: var(--muted); line-height: 1.2; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.icon-btn[aria-pressed="true"].motion-btn {
+  background: var(--green);
+  color: var(--paper);
+  border-color: transparent;
+}
+.nav-back:not(:disabled):active,
+.icon-btn:not(:disabled):active,
+.btn:not(:disabled):active,
+.pill:not(:disabled):active {
+  transform: scale(0.96);
+}
+@media (hover: hover) {
+  .nav-back:hover, .icon-btn:hover {
+    border-color: color-mix(in srgb, var(--green) 48%, transparent);
+    background: var(--faint);
+  }
+  .icon-btn[aria-pressed="true"].motion-btn:hover {
+    background: var(--green-hover);
+  }
+}
+
+/* Hero editorial berlapis — 5 depth planes yang bergerak alami */
+.hero {
+  position: relative;
+  margin-top: 22px;
+  border-radius: 26px;
+  border: 1px solid var(--page-edge);
+  background: var(--vellum);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  min-height: clamp(300px, 36vw, 410px);
+  display: flex;
+  align-items: center;
+  --px: 0px;
+  --py: 0px;
+}
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* Layer 1: Langit & Lembah jauh — animasi GPU transform agar tepi kanan tidak pernah terbuka */
+.hero-layer-sky {
+  position: absolute;
+  inset: -8% -8%;
+  background: url('./assets/layer-sky-valley.jpg') center center / cover no-repeat;
+  transform: translate3d(calc(var(--px) * 0.25), calc(var(--py) * 0.2), 0) scale(1.06);
+  transition: transform 280ms var(--ease-out), filter 300ms var(--ease-out);
+}
+.full-motion .hero-layer-sky {
+  animation: skyBreeze 32s ease-in-out infinite alternate;
+}
+@keyframes skyBreeze {
+  from { transform: translate3d(calc(var(--px) * 0.25 - 1.5%), calc(var(--py) * 0.2), 0) scale(1.07); }
+  to { transform: translate3d(calc(var(--px) * 0.25 + 1.5%), calc(var(--py) * 0.2 - 1%), 0) scale(1.09); }
+}
+/* Layer 2: Scrim keterbacaan kiri + efek senja mode gelap */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(95deg, var(--vellum) 0%, color-mix(in srgb, var(--vellum) 96%, transparent) 38%, color-mix(in srgb, var(--vellum) 56%, transparent) 58%, transparent 82%);
+}
+:root.dark .hero-layer-sky {
+  filter: brightness(0.42) saturate(0.78) hue-rotate(-8deg);
+}
+:root.dark .hero-scrim {
+  background: linear-gradient(95deg, var(--vellum) 0%, color-mix(in srgb, var(--vellum) 95%, transparent) 42%, color-mix(in srgb, var(--vellum) 66%, transparent) 64%, color-mix(in srgb, var(--vellum) 22%, transparent) 100%);
+}
+/* Layer 3: Meja dekorasi midground + pendar lampu kuningan */
+.hero-layer-table-wrap {
+  position: absolute;
+  right: -12px;
+  bottom: -6px;
+  width: clamp(320px, 46%, 540px);
+  z-index: 1;
+  transform: translate3d(calc(var(--px) * 0.55), calc(var(--py) * 0.4), 0);
+  transition: transform 240ms var(--ease-out);
+}
+.hero-layer-table {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 18px #182d2320);
+}
+:root.dark .hero-layer-table {
+  filter: brightness(0.84) contrast(1.04) drop-shadow(0 10px 22px #05110d80);
+}
+.hero-lamp-glow {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe49c99 0%, #f5b94240 42%, transparent 72%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  pointer-events: none;
+}
+:root.dark .hero-lamp-glow {
+  opacity: 0.95;
+  background: radial-gradient(circle, #ffdf88cc 0%, #f2aa3666 44%, transparent 74%);
+}
+.full-motion .hero-lamp-glow {
+  animation: lampPulse 4.6s ease-in-out infinite alternate;
+}
+@keyframes lampPulse {
+  from { transform: scale(0.94); opacity: 0.48; }
+  to { transform: scale(1.08); opacity: 0.88; }
+}
+/* Layer 4: Maskot bebek Softscape berdiri di samping keranjang */
+.hero-layer-duck {
+  position: absolute;
+  left: -34px;
+  bottom: 18%;
+  width: clamp(66px, 8.2vw, 102px);
+  height: auto;
+  z-index: 2;
+  transform-origin: 50% 92%;
+  filter: drop-shadow(0 6px 10px #182d2324);
+}
+.full-motion .hero-layer-duck {
+  animation: duckIdle 3.4s ease-in-out infinite alternate;
+}
+@keyframes duckIdle {
+  from { transform: translateY(0) rotate(-1.5deg); }
+  to { transform: translateY(-5px) rotate(2deg); }
+}
+/* Layer 5: Keranjang gantung & sulur pakis bergoyang di kanan atas */
+.hero-layer-vines-wrap {
+  position: absolute;
+  top: -10px;
+  right: clamp(8px, 3vw, 38px);
+  width: clamp(120px, 16vw, 198px);
+  z-index: 2;
+  transform: translate3d(calc(var(--px) * 0.95), calc(var(--py) * 0.65), 0);
+  transition: transform 200ms var(--ease-out);
+}
+.hero-layer-vines {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: 50% 0%;
+  filter: drop-shadow(0 8px 14px #182d2322);
+}
+:root.dark .hero-layer-vines {
+  filter: brightness(0.76) drop-shadow(0 8px 16px #05110d70);
+}
+.full-motion .hero-layer-vines {
+  animation: vineSway 6.2s ease-in-out infinite alternate;
+}
+@keyframes vineSway {
+  from { transform: rotate(-2.8deg); }
+  to { transform: rotate(2.6deg); }
+}
+/* Daun melayang & kunang-kunang senja (mode gelap) */
+.hero-leaf {
+  position: absolute;
+  right: var(--lx, 18%);
+  top: var(--ly, 22%);
+  width: var(--ls, 18px);
+  z-index: 2;
+  opacity: 0.72;
+}
+.full-motion .hero-leaf {
+  animation: leafDrift var(--lt, 9s) ease-in-out infinite alternate;
+  animation-delay: var(--ld, 0s);
+}
+@keyframes leafDrift {
+  0% { transform: translate3d(0, 0, 0) rotate(-18deg); }
+  50% { transform: translate3d(-26px, 14px, 0) rotate(12deg); }
+  100% { transform: translate3d(-48px, 26px, 0) rotate(-8deg); }
+}
+.hero-firefly {
+  position: absolute;
+  right: var(--fx, 20%);
+  top: var(--fy, 35%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff9b0;
+  box-shadow: 0 0 10px 3px #ffce54;
+  z-index: 2;
+  opacity: 0.72;
+  display: none;
+}
+:root.dark .hero-firefly { display: block; }
+:root.dark.full-motion .hero-firefly {
+  animation: fireflyFloat 4.2s ease-in-out infinite alternate;
+  animation-delay: var(--fd, 0s);
+}
+@keyframes fireflyFloat {
+  0% { opacity: 0.15; transform: translate3d(0, 12px, 0) scale(0.8); }
+  55% { opacity: 0.95; transform: translate3d(-12px, -14px, 0) scale(1.15); }
+  100% { opacity: 0.2; transform: translate3d(8px, -28px, 0) scale(0.85); }
+}
+.hero-content {
+  position: relative;
+  z-index: 3;
+  padding: clamp(28px, 4.2vw, 48px);
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hero-kicker {
+  font: 600 24px/1.1 var(--hand);
+  color: var(--green);
+}
+.hero h1 {
+  font-size: clamp(34px, 4.2vw, 54px);
+  color: var(--ink);
+}
+.hero-desc {
+  font-size: 15.5px;
+  color: var(--muted);
+  max-width: 46ch;
+  line-height: 1.65;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hero-meta-item .icon { width: 16px; height: 16px; color: var(--green); }
+
+/* Animasi masuk hero bertahap (100ms stagger) */
+.full-motion .hero-stagger {
+  animation: heroEnter 300ms var(--ease-out) both;
+  animation-delay: var(--stagger, 0ms);
+}
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Sticky Toolbar Pencarian & Filter */
+.toolbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  margin-top: 24px;
+  padding-block: 12px;
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.toolbar-top {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+}
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-box .search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 38px 0 42px;
+  border-radius: 12px;
+  border: 1px solid var(--page-edge);
+  background: var(--panel);
+  font-size: 14.5px;
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.search-input::placeholder { color: var(--muted); opacity: 0.85; }
+.search-input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent);
+}
+.search-clear {
+  position: absolute;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+@media (hover: hover) {
+  .search-clear:hover { background: var(--faint); color: var(--ink); }
+}
+
+.sort-select {
+  height: 44px;
+  line-height: 42px;
+  padding: 0 36px 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--page-edge);
+  background-color: var(--panel);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2343584d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+}
+:root.dark .sort-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c2d4c9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.stock-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--page-edge);
+  background: var(--panel);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.stock-toggle[aria-pressed="true"] {
+  background: var(--faint);
+  border-color: var(--green);
+  color: var(--green);
+}
+.stock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--muted);
+  opacity: 0.5;
+  transition: background-color 150ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+.stock-toggle[aria-pressed="true"] .stock-dot {
+  background: var(--green);
+  opacity: 1;
+}
+
+/* Tab kategori dengan indikator geser */
+.toolbar-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cat-tabs-scroll {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  padding-bottom: 2px;
+}
+.cat-tabs-scroll::-webkit-scrollbar { display: none; }
+.cat-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--faint);
+  border: 1px solid var(--line);
+}
+.cat-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 10px;
+  background: var(--green);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 300ms var(--ease-out), width 300ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+.pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.pill.active { color: var(--paper); }
+.pill-count {
+  font-size: 11.5px;
+  opacity: 0.78;
+}
+.result-summary {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Grid Produk */
+.catalog-section { padding-block: 28px 64px; }
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Kartu Produk — concentric radius: outer 18px = padding 10px + inner 8px */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--page-edge);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in srgb, var(--green) 45%, var(--page-edge));
+  }
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--faint);
+  cursor: pointer;
+}
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+  transition: transform 320ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+/* Foto muncul halus setelah termuat; fallback botani bila CDN gagal */
+.img-fade { opacity: 0; transition: opacity 300ms var(--ease-out); }
+.img-fade.is-loaded { opacity: 1; }
+.img-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--art-leaf) 12%, var(--faint));
+  color: var(--art-leaf);
+}
+.img-fallback svg { width: min(46%, 120px); height: auto; }
+
+/* Kartu masuk sekali saat data tiba; menyaring tetap instan */
+.full-motion .product-grid.is-entering .product-card {
+  animation: cardEnter 320ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (hover: hover) {
+  .product-card:hover .card-media img { transform: scale(1.04); }
+}
+
+.card-badges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  backdrop-filter: blur(8px);
+}
+.badge-cat {
+  background: color-mix(in srgb, var(--vellum) 88%, transparent);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.badge-out {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+}
+.badge-low {
+  background: color-mix(in srgb, var(--gold) 22%, var(--vellum));
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 6px 6px;
+  gap: 8px;
+}
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.rating svg { width: 14px; height: 14px; fill: var(--gold); stroke: var(--gold); }
+
+.card-title {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink);
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (hover: hover) {
+  .card-title:hover { color: var(--green); }
+}
+
+.card-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.price {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.stock-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.stock-label.out { color: var(--danger); }
+
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.btn-primary {
+  background: var(--green);
+  color: var(--paper);
+}
+@media (hover: hover) {
+  .btn-primary:not(:disabled):hover { background: var(--green-hover); }
+}
+.btn-primary:disabled {
+  background: var(--faint);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+.btn-ghost {
+  border: 1px solid var(--page-edge);
+  background: var(--vellum);
+  color: var(--ink);
+  padding: 0 12px;
+}
+@media (hover: hover) {
+  .btn-ghost:hover {
+    background: var(--faint);
+    border-color: color-mix(in srgb, var(--green) 42%, transparent);
+  }
+}
+
+/* Skeleton Loading State */
+.skeleton-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.skel {
+  border-radius: 8px;
+  background: linear-gradient(100deg, var(--faint) 30%, color-mix(in srgb, var(--vellum) 75%, var(--faint)) 50%, var(--faint) 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skel-img { aspect-ratio: 4 / 3; width: 100%; }
+.skel-line { height: 14px; width: 60%; }
+.skel-title { height: 22px; width: 88%; }
+.skel-price { height: 26px; width: 46%; margin-top: 8px; }
+.skel-btn { height: 42px; width: 100%; border-radius: 11px; }
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -20% 0; }
+}
+
+/* State Kosong & Error */
+.state-card {
+  max-width: 500px;
+  margin: 36px auto;
+  padding: 32px 28px;
+  border-radius: 22px;
+  border: 1px solid var(--page-edge);
+  background: var(--panel);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.state-art {
+  width: 172px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px #182d2318);
+}
+.state-card h2 { font-size: 24px; }
+.state-card p { font-size: 14.5px; color: var(--muted); max-width: 38ch; }
+.state-actions { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
+
+/* Modal Quick-View */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in srgb, #0b1b15 62%, transparent);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  animation: fadeIn 200ms var(--ease-out) both;
+}
+.modal-panel {
+  width: min(100%, 820px);
+  max-height: min(90svh, 760px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  border: 1px solid var(--page-edge);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  position: relative;
+  animation: modalEnter 320ms var(--ease-out) both;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--page-edge);
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+@media (hover: hover) {
+  .modal-close:hover { background: var(--faint); }
+}
+.modal-close:active { transform: scale(0.96); }
+
+.modal-gallery {
+  padding: 18px;
+  background: var(--vellum);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modal-main-img {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--faint);
+}
+.modal-main-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+}
+.modal-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.thumb-btn {
+  width: 58px;
+  height: 46px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--faint);
+  flex-shrink: 0;
+  transition: border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.thumb-btn.active { border-color: var(--green); }
+.thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-btn .img-fallback svg { width: 60%; }
+
+.modal-info {
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal-cat { font-size: 12.5px; font-weight: 700; color: var(--green); }
+.modal-info h2 { font-size: 27px; padding-right: 30px; }
+.modal-price { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--ink); }
+.modal-usd-note { font-size: 12px; color: var(--muted); margin-top: -8px; }
+.modal-desc { font-size: 14.5px; color: var(--muted); line-height: 1.68; }
+
+.modal-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--faint);
+  font-size: 13px;
+}
+.modal-specs span { color: var(--muted); display: block; font-size: 11.5px; }
+.modal-specs strong { color: var(--ink); }
+.modal-specs strong.is-out { color: var(--danger); }
+.qty-label { font-size: 13.5px; font-weight: 600; }
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--page-edge);
+  border-radius: 10px;
+  background: var(--vellum);
+  overflow: hidden;
+}
+.qty-stepper button:disabled { opacity: 0.4; cursor: not-allowed; }
+.qty-stepper button {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.qty-stepper span {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+.modal-cta-group {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Catatan Keputusan Bisnis (Studi Kasus DSF) */
+.decision-card {
+  margin-top: 44px;
+  padding: 24px 26px;
+  border-radius: 20px;
+  border: 1px solid var(--page-edge);
+  background: var(--vellum);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px 28px;
+  align-items: center;
+}
+.decision-card h2 { font-size: 22px; margin-bottom: 6px; }
+.decision-card p { font-size: 14px; color: var(--muted); max-width: 68ch; line-height: 1.65; }
+.decision-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.decision-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--faint);
+  color: var(--green);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Pratinjau kondisi katalog untuk reviewer */
+.state-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--page-edge);
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+}
+.state-preview-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.state-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.state-pill {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--page-edge);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.state-pill[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+}
+.state-pill:not(:disabled):active { transform: scale(0.96); }
+@media (hover: hover) {
+  .state-pill[aria-pressed="false"]:hover { background: var(--faint); color: var(--ink); }
+}
+
+/* Strip catatan perkamen: simulasi aktif atau sebagian kategori gagal */
+.catalog-section { scroll-margin-top: 150px; }
+.notice-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 20px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 14px;
+  border: 1px dashed color-mix(in srgb, var(--art-gold) 60%, transparent);
+  background: color-mix(in srgb, var(--gold) 9%, var(--vellum));
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.notice-strip > .icon { color: var(--art-gold); }
+.notice-strip p { flex: 1 1 240px; min-width: 0; }
+.notice-reset {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--page-edge);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.notice-reset:active { transform: scale(0.96); }
+@media (hover: hover) {
+  .notice-reset:hover { background: var(--faint); }
+}
+
+.sheet-handle { display: none; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 32px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.footer-links { display: flex; align-items: center; gap: 18px; }
+.footer-links a { font-weight: 600; color: var(--green); }
+@media (hover: hover) {
+  .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* Toast ringan */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  animation: toastIn 220ms var(--ease-out) both;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Reduced Motion */
+html:not(.full-motion) *,
+html:not(.full-motion) *::before,
+html:not(.full-motion) *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Responsif */
+@media (max-width: 980px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .decision-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .toolbar-top { grid-template-columns: 1fr 1fr; }
+  .search-box { grid-column: 1 / -1; }
+  .hero { min-height: 290px; align-items: flex-start; }
+  .hero-content { padding-bottom: 130px; }
+  .hero-layer-table-wrap { width: 290px; right: -24px; bottom: -10px; opacity: 0.92; }
+  .hero-layer-vines-wrap { width: 105px; right: 4px; top: -8px; }
+  .hero-layer-duck { width: 64px; left: -16px; bottom: 16%; }
+  .hero-scrim {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--vellum) 95%, transparent) 0%, color-mix(in srgb, var(--vellum) 88%, transparent) 58%, color-mix(in srgb, var(--vellum) 36%, transparent) 100%);
+  }
+  .modal-panel { grid-template-columns: 1fr; }
+  .modal-gallery { border-right: 0; border-bottom: 1px solid var(--line); }
+  .nav-back span { display: none; }
+  .nav-back { padding: 0 11px; }
+}
+@media (max-width: 540px) {
+  .product-grid { grid-template-columns: 1fr; gap: 16px; }
+  .toolbar-top { grid-template-columns: minmax(0, 1fr) auto; }
+  .sort-select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+  .brand-sub { display: none; }
+  .catalog-section { scroll-margin-top: 170px; }
+  /* Hero ponsel: jaga teks bersih dari keranjang gantung dan partikel */
+  .hero-kicker { padding-right: 76px; }
+  .hero-layer-vines-wrap { width: 92px; right: 2px; }
+  .hero-leaf, :root.dark .hero-firefly:nth-of-type(n+3) { display: none; }
+  .decision-card { padding: 20px 18px; }
+
+  /* Modal menjadi bottom sheet di ponsel */
+  .modal-backdrop { place-items: end stretch; padding: 0; }
+  .modal-panel {
+    width: 100%;
+    max-height: 92svh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheetEnter 420ms var(--ease-out) both;
+  }
+  .sheet-handle {
+    display: block;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 22%, transparent);
+    z-index: 3;
+  }
+  .modal-gallery { padding: 22px 14px 12px; }
+  .modal-info { padding: 18px 18px 22px; }
+  .modal-info h2 { font-size: 24px; padding-right: 0; }
+  .modal-close { top: 26px; right: 22px; }
+}
+@keyframes sheetEnter {
+  from { opacity: 0; transform: translateY(60%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="./softscape-api.js"></script>
+<script>
+'use strict';
+(function () {
+  const { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, useDeferredValue } = React;
+  const h = React.createElement;
+
+  // Cadangan ringkas bila softscape-api.js tidak ikut termuat (mis. file dibuka sendirian).
+  function createFallbackApi() {
+    const WHATSAPP_NUMBER = '6289652646027';
+    const USD_TO_IDR = 16000;
+    const CATEGORIES = [
+      { slug: 'all', label: 'Semua' },
+      { slug: 'home-decoration', label: 'Hiasan Ruang' },
+      { slug: 'furniture', label: 'Perabotan Kayu' },
+      { slug: 'kitchen-accessories', label: 'Dapur & Seduh' },
+      { slug: 'fragrances', label: 'Aroma Ruang' }
+    ];
+    const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.slug, c.label]));
+    const toIdr = (usd) => {
+      const n = Number(usd);
+      const raw = Math.round(((n > 0 ? n : 0) * USD_TO_IDR) / 1000) * 1000;
+      return 'Rp' + new Intl.NumberFormat('id-ID').format(raw);
+    };
+    const buildWhatsAppUrl = (product, qty) => {
+      const count = Math.max(1, Math.floor(Number(qty) || 1));
+      const message = product.stock > 0
+        ? 'Halo Softscape Deco, saya tertarik memesan ' + product.title + ' (' + count + 'x, estimasi ' + toIdr(product.price * count) + '). Apakah stoknya masih tersedia?'
+        : 'Halo Softscape Deco, saya melihat ' + product.title + ' sedang habis. Mohon kabari jika sudah restock ya.';
+      return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+    };
+    async function fetchCatalog({ signal, search = location.search } = {}) {
+      const sim = new URLSearchParams(search).get('simulasi') || '';
+      if (sim === 'error') throw new Error('Simulasi: server katalog sengaja tidak merespons.');
+      if (sim === 'empty') return { products: [], fromCache: false, warnings: [], simulated: 'empty' };
+      const slugs = CATEGORIES.slice(1).map(c => c.slug);
+      const settled = await Promise.allSettled(slugs.map(slug =>
+        fetch('https://dummyjson.com/products/category/' + slug + '?limit=12', { signal })
+          .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      ));
+      const products = [];
+      const warnings = [];
+      settled.forEach((r, i) => {
+        if (r.status === 'fulfilled' && Array.isArray(r.value.products)) products.push(...r.value.products);
+        else warnings.push('Kategori ' + CATEGORY_MAP[slugs[i]] + ' gagal dimuat.');
+      });
+      if (!products.length) throw new Error('Semua kategori gagal dimuat dari DummyJSON.');
+      if (sim === 'habis') products.slice(0, 2).forEach(p => { p.stock = 0; });
+      return { products, fromCache: false, warnings, simulated: sim === 'habis' ? 'habis' : null };
+    }
+    function filterAndSortProducts(list, { query = '', category = 'all', sortBy = 'popular', inStockOnly = false } = {}) {
+      const q = query.trim().toLowerCase();
+      const out = list.filter(p => {
+        if (category !== 'all' && p.category !== category) return false;
+        if (inStockOnly && p.stock <= 0) return false;
+        if (!q) return true;
+        return (p.title + ' ' + (p.description || '') + ' ' + (p.brand || '') + ' ' + (CATEGORY_MAP[p.category] || '')).toLowerCase().includes(q);
+      });
+      if (sortBy === 'price-asc') out.sort((a, b) => a.price - b.price);
+      else if (sortBy === 'price-desc') out.sort((a, b) => b.price - a.price);
+      else if (sortBy === 'name-asc') out.sort((a, b) => a.title.localeCompare(b.title));
+      else out.sort((a, b) => b.rating - a.rating || a.id - b.id);
+      return out;
+    }
+    function readUrlState(search) {
+      const p = new URLSearchParams(search || '');
+      return {
+        query: p.get('q') || '',
+        category: p.get('kategori') || 'all',
+        sortBy: p.get('urut') || 'popular',
+        inStockOnly: p.get('stok') === '1',
+        productId: Number(p.get('produk')) || null,
+        simulasi: p.get('simulasi') || ''
+      };
+    }
+    function writeUrlState(s) {
+      try {
+        const url = new URL(location.href);
+        const set = (k, v) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
+        set('q', s.query && s.query.trim());
+        set('kategori', s.category !== 'all' && s.category);
+        set('urut', s.sortBy !== 'popular' && s.sortBy);
+        set('stok', s.inStockOnly && '1');
+        set('produk', s.productId && String(s.productId));
+        set('simulasi', s.simulasi);
+        history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+    return { WHATSAPP_NUMBER, USD_TO_IDR, CATEGORIES, CATEGORY_MAP, toIdr, buildWhatsAppUrl, fetchCatalog, filterAndSortProducts, readUrlState, writeUrlState };
+  }
+
+  const API = window.SoftscapeAPI || createFallbackApi();
+  const { CATEGORIES, CATEGORY_MAP, toIdr, buildWhatsAppUrl, fetchCatalog, filterAndSortProducts, readUrlState, writeUrlState } = API;
+
+  const SORTS = ['popular', 'price-asc', 'price-desc', 'name-asc'];
+  const SIMULATIONS = [
+    { mode: '', label: 'Normal' },
+    { mode: 'habis', label: 'Stok Habis' },
+    { mode: 'empty', label: 'Hasil Kosong' },
+    { mode: 'error', label: 'Error API' }
+  ];
+  const SIM_NOTES = {
+    habis: 'Mode simulasi Stok Habis: dua produk pertama dikunci agar aturan tombol pesan nonaktif bisa diperiksa.',
+    empty: 'Mode simulasi Hasil Kosong: API dibuat mengembalikan 0 produk.',
+    error: 'Mode simulasi Error API: permintaan katalog sengaja digagalkan.'
+  };
+
+  // URL adalah input pengguna: validasi setiap nilai sebelum dipakai sebagai state.
+  function normalizeUrlState(raw) {
+    const s = raw || {};
+    const category = s.category != null ? s.category : s.kategori;
+    const sortBy = s.sortBy != null ? s.sortBy : s.urut;
+    const stock = s.inStockOnly != null ? s.inStockOnly : s.stok;
+    const pid = s.productId != null ? s.productId : s.produk;
+    const sim = String(s.simulasi || '');
+    return {
+      query: String((s.query != null ? s.query : s.q) || ''),
+      category: CATEGORY_MAP[category] ? category : 'all',
+      sortBy: SORTS.includes(sortBy) ? sortBy : 'popular',
+      inStockOnly: stock === true || stock === '1' || stock === 'true',
+      productId: Number(pid) || null,
+      simulasi: SIM_NOTES[sim] ? sim : ''
+    };
+  }
+
+  // Ikon SVG seragam (stroke 1.85px, currentColor)
+  function Icon({ name, className }) {
+    const cls = className ? 'icon ' + className : 'icon';
+    const paths = {
+      back: [h('path', { key: 1, d: 'M19 12H5' }), h('path', { key: 2, d: 'm12 19-7-7 7-7' })],
+      search: [h('circle', { key: 1, cx: 11, cy: 11, r: 7 }), h('path', { key: 2, d: 'm20 20-3.5-3.5' })],
+      close: [h('path', { key: 1, d: 'M18 6 6 18' }), h('path', { key: 2, d: 'm6 6 12 12' })],
+      sun: [
+        h('circle', { key: 1, cx: 12, cy: 12, r: 4 }),
+        h('path', { key: 2, d: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41' })
+      ],
+      moon: [h('path', { key: 1, d: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z' })],
+      wind: [
+        h('path', { key: 1, d: 'M12.8 19.6A2 2 0 1 0 14 16H2' }),
+        h('path', { key: 2, d: 'M17.5 8a2.5 2.5 0 1 1 2 4H2' }),
+        h('path', { key: 3, d: 'M9.8 4.4A2 2 0 1 1 11 8H2' })
+      ],
+      wa: [
+        h('path', { key: 1, d: 'M4 17a9.5 9.5 0 1 1 3.8 3.8L3 22Z' }),
+        h('path', { key: 2, d: 'M9 8.8c-.4.7.2 2.4 1.8 4 1.6 1.6 3.3 2.2 4 1.8l.9-.9c.3-.3.8-.3 1.1 0l1.1 1.1c.3.3.3.9 0 1.2-.8.9-2.2 1.2-3.7.7-2.2-.7-4.7-3.2-5.4-5.4-.5-1.5-.2-2.9.7-3.7.3-.3.9-.3 1.2 0l1.1 1.1c.3.3.3.8 0 1.1Z' })
+      ],
+      star: [h('path', { key: 1, d: 'm12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z' })],
+      eye: [
+        h('path', { key: 1, d: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z' }),
+        h('circle', { key: 2, cx: 12, cy: 12, r: 3 })
+      ],
+      refresh: [
+        h('path', { key: 1, d: 'M3 12a9 9 0 1 0 3-6.7L3 8' }),
+        h('path', { key: 2, d: 'M3 3v5h5' })
+      ],
+      info: [
+        h('circle', { key: 1, cx: 12, cy: 12, r: 9 }),
+        h('path', { key: 2, d: 'M12 11v5M12 8h.01' })
+      ],
+      leaf: [
+        h('path', { key: 1, d: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z' }),
+        h('path', { key: 2, d: 'M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12' })
+      ]
+    };
+    return h('svg', { className: cls, viewBox: '0 0 24 24', 'aria-hidden': 'true' }, paths[name] || null);
+  }
+
+  // Pengganti foto bila thumbnail CDN gagal: sulur daun dengan warna token tema.
+  function BotanicalFallback({ label }) {
+    return h('div', { className: 'img-fallback', role: 'img', 'aria-label': label || 'Foto produk belum tersedia' },
+      h('svg', { viewBox: '0 0 120 90', 'aria-hidden': 'true' },
+        h('path', { d: 'M60 80C60 58 58 40 66 18', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' }),
+        h('path', { d: 'M61 58C47 56 38 46 37 34c13 1 23 9 24 24Z', fill: 'currentColor', opacity: 0.55 }),
+        h('path', { d: 'M62 44c11-4 20-14 21-25-12 2-20 11-21 25Z', fill: 'currentColor', opacity: 0.75 }),
+        h('path', { d: 'M60 70c-9-1-16-6-18-14 9 0 16 5 18 14Z', fill: 'currentColor', opacity: 0.4 }),
+        h('path', { d: 'M44 82h32', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', opacity: 0.5 })
+      )
+    );
+  }
+
+  // Gambar dengan fade-in saat termuat dan fallback botani bila src kosong/rusak.
+  function SafeImg({ src, alt, className, loading }) {
+    const [state, setState] = useState(src ? 'loading' : 'failed');
+    const ref = useRef(null);
+    useLayoutEffect(() => {
+      const img = ref.current;
+      if (img && img.complete) setState(img.naturalWidth > 0 ? 'loaded' : 'failed');
+    }, []);
+    if (state === 'failed') return h(BotanicalFallback, { label: alt });
+    return h('img', {
+      ref,
+      src,
+      alt: alt || '',
+      loading,
+      decoding: 'async',
+      className: 'img-fade' + (state === 'loaded' ? ' is-loaded' : '') + (className ? ' ' + className : ''),
+      onLoad: () => setState('loaded'),
+      onError: () => setState('failed')
+    });
+  }
+
+  function SkeletonGrid() {
+    return h('div', { className: 'product-grid', 'aria-busy': 'true', 'aria-label': 'Memuat produk katalog' },
+      Array.from({ length: 6 }, (_, i) =>
+        h('div', { key: i, className: 'skeleton-card' },
+          h('div', { className: 'skel skel-img' }),
+          h('div', { className: 'skel skel-line' }),
+          h('div', { className: 'skel skel-title' }),
+          h('div', { className: 'skel skel-price' }),
+          h('div', { className: 'skel skel-btn' })
+        )
+      )
+    );
+  }
+
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function ProductModal({ product, onClose, onCopyLink, returnFocus }) {
+    const [activeImg, setActiveImg] = useState(0);
+    const [qty, setQty] = useState(1);
+    const closeBtnRef = useRef(null);
+    const panelRef = useRef(null);
+    const onCloseRef = useRef(onClose);
+    onCloseRef.current = onClose;
+
+    const gallery = useMemo(() => {
+      const imgs = Array.isArray(product.images) && product.images.length ? product.images : [product.thumbnail];
+      return imgs.filter(src => typeof src === 'string' && src.trim());
+    }, [product]);
+
+    // Sekali per buka: kunci gulir, fokus ke tombol tutup, jebak Tab, kembalikan fokus saat ditutup.
+    useEffect(() => {
+      const prevOverflow = document.body.style.overflow;
+      const trigger = returnFocus && returnFocus.current;
+      document.body.style.overflow = 'hidden';
+      if (closeBtnRef.current) closeBtnRef.current.focus();
+      function onKey(e) {
+        if (e.key === 'Escape') { e.preventDefault(); onCloseRef.current(); return; }
+        if (e.key !== 'Tab' || !panelRef.current) return;
+        const items = Array.from(panelRef.current.querySelectorAll(FOCUSABLE)).filter(el => el.getClientRects().length);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const inside = panelRef.current.contains(document.activeElement);
+        if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+      }
+      document.addEventListener('keydown', onKey);
+      return () => {
+        document.body.style.overflow = prevOverflow;
+        document.removeEventListener('keydown', onKey);
+        if (trigger && document.contains(trigger)) trigger.focus();
+      };
+    }, []);
+
+    const outOfStock = product.stock <= 0;
+    const maxQty = Math.max(1, Math.min(product.stock || 1, 20));
+
+    return h('div', {
+      className: 'modal-backdrop',
+      onClick: (e) => { if (e.target === e.currentTarget) onClose(); }
+    },
+      h('div', {
+        ref: panelRef,
+        className: 'modal-panel',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-labelledby': 'modal-product-title'
+      },
+        h('span', { className: 'sheet-handle', 'aria-hidden': 'true' }),
+        h('button', {
+          ref: closeBtnRef,
+          type: 'button',
+          className: 'modal-close',
+          onClick: onClose,
+          'aria-label': 'Tutup detail produk'
+        }, h(Icon, { name: 'close' })),
+
+        h('div', { className: 'modal-gallery' },
+          h('div', { className: 'modal-main-img' },
+            h(SafeImg, { key: gallery[activeImg] || 'none', src: gallery[activeImg], alt: product.title })
+          ),
+          gallery.length > 1 && h('div', { className: 'modal-thumbs' },
+            gallery.map((src, idx) =>
+              h('button', {
+                key: src + idx,
+                type: 'button',
+                className: 'thumb-btn' + (idx === activeImg ? ' active' : ''),
+                onClick: () => setActiveImg(idx),
+                'aria-label': 'Lihat foto ' + (idx + 1),
+                'aria-pressed': String(idx === activeImg)
+              }, h(SafeImg, { src, alt: '' }))
+            )
+          )
+        ),
+
+        h('div', { className: 'modal-info' },
+          h('span', { className: 'modal-cat' }, CATEGORY_MAP[product.category] || product.category),
+          h('h2', { id: 'modal-product-title' }, product.title),
+          h('div', { className: 'modal-price tabular' }, toIdr(product.price * qty)),
+          h('p', { className: 'modal-usd-note tabular' },
+            'Harga satuan ' + toIdr(product.price) + ' (konversi dari $' + Number(product.price).toFixed(2) + ')'
+          ),
+          h('p', { className: 'modal-desc' }, product.description),
+
+          h('div', { className: 'modal-specs' },
+            h('div', null,
+              h('span', null, 'Rating'),
+              h('strong', { className: 'tabular' }, Number(product.rating).toFixed(1).replace('.', ',') + ' / 5,0')
+            ),
+            h('div', null,
+              h('span', null, 'Ketersediaan'),
+              h('strong', { className: 'tabular' + (outOfStock ? ' is-out' : '') }, outOfStock ? 'Stok habis' : product.stock + ' unit siap kirim')
+            ),
+            h('div', null,
+              h('span', null, 'Merek'),
+              h('strong', null, product.brand || 'Softscape Kurasi')
+            ),
+            h('div', null,
+              h('span', null, 'Kode SKU'),
+              h('strong', { className: 'tabular' }, product.sku || 'SD-' + product.id)
+            )
+          ),
+
+          !outOfStock && h('div', { className: 'qty-row' },
+            h('span', { className: 'qty-label', id: 'qty-label' }, 'Jumlah pesanan'),
+            h('div', { className: 'qty-stepper', role: 'group', 'aria-labelledby': 'qty-label' },
+              h('button', {
+                type: 'button',
+                onClick: () => setQty(q => Math.max(1, q - 1)),
+                disabled: qty <= 1,
+                'aria-label': 'Kurangi jumlah'
+              }, '−'),
+              h('span', { className: 'tabular', 'aria-live': 'polite' }, qty),
+              h('button', {
+                type: 'button',
+                onClick: () => setQty(q => Math.min(maxQty, q + 1)),
+                disabled: qty >= maxQty,
+                'aria-label': 'Tambah jumlah'
+              }, '+')
+            )
+          ),
+
+          h('div', { className: 'modal-cta-group' },
+            h('a', {
+              className: 'btn btn-primary',
+              href: buildWhatsAppUrl(product, qty),
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+              h(Icon, { name: 'wa' }),
+              outOfStock ? 'Tanya jadwal restock via WhatsApp' : 'Pesan ' + qty + 'x via WhatsApp'
+            ),
+            h('button', {
+              type: 'button',
+              className: 'btn btn-ghost',
+              onClick: () => onCopyLink(product)
+            }, 'Salin tautan produk')
+          )
+        )
+      )
+    );
+  }
+
+  function App() {
+    const initial = useMemo(() => normalizeUrlState(readUrlState(window.location.search)), []);
+    const [products, setProducts] = useState([]);
+    const [status, setStatus] = useState('loading'); // loading | ready | error
+    const [errorMsg, setErrorMsg] = useState('');
+    const [warnings, setWarnings] = useState([]);
+    const [fromCache, setFromCache] = useState(false);
+    const [query, setQuery] = useState(initial.query);
+    const [category, setCategory] = useState(initial.category);
+    const [sortBy, setSortBy] = useState(initial.sortBy);
+    const [inStockOnly, setInStockOnly] = useState(initial.inStockOnly);
+    const [simulasi, setSimulasi] = useState(initial.simulasi);
+    const [reloadTick, setReloadTick] = useState(0);
+    const [selectedProduct, setSelectedProduct] = useState(null);
+    const [entering, setEntering] = useState(false);
+    const [toast, setToast] = useState('');
+
+    const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+    const [fullMotion, setFullMotion] = useState(() => document.documentElement.classList.contains('full-motion'));
+
+    const progressRef = useRef(null);
+    const heroRef = useRef(null);
+    const catalogRef = useRef(null);
+    const tabRefs = useRef({});
+    const returnFocusRef = useRef(null);
+    const pendingProductId = useRef(initial.productId);
+    const [indicator, setIndicator] = useState({ left: 4, width: 0, ready: false });
+
+    // Kata kunci ditunda agar ketikan tetap responsif saat daftar disaring ulang.
+    const deferredQuery = useDeferredValue(query);
+
+    function handleHeroMove(e) {
+      if (!fullMotion || !heroRef.current) return;
+      const rect = heroRef.current.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      heroRef.current.style.setProperty('--px', (nx * -12).toFixed(1) + 'px');
+      heroRef.current.style.setProperty('--py', (ny * -8).toFixed(1) + 'px');
+    }
+
+    function handleHeroLeave() {
+      if (!heroRef.current) return;
+      heroRef.current.style.setProperty('--px', '0px');
+      heroRef.current.style.setProperty('--py', '0px');
+    }
+
+    const showToast = useCallback((text) => setToast(text), []);
+
+    useEffect(() => {
+      if (!toast) return;
+      const t = setTimeout(() => setToast(''), 2400);
+      return () => clearTimeout(t);
+    }, [toast]);
+
+    // Scroll progress bar
+    useEffect(() => {
+      function onScroll() {
+        if (!progressRef.current) return;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+        progressRef.current.style.transform = 'scaleX(' + ratio + ')';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
+    // Muat katalog lewat SoftscapeAPI; mode simulasi dikirim eksplisit dari state.
+    useEffect(() => {
+      const controller = new AbortController();
+      setStatus('loading');
+      setErrorMsg('');
+      setWarnings([]);
+      Promise.resolve()
+        .then(() => fetchCatalog({
+          signal: controller.signal,
+          forceRefresh: reloadTick > 0,
+          search: simulasi ? '?simulasi=' + simulasi : ''
+        }))
+        .then(res => {
+          if (controller.signal.aborted) return;
+          setProducts(Array.isArray(res && res.products) ? res.products : []);
+          setWarnings(Array.isArray(res && res.warnings) ? res.warnings : []);
+          setFromCache(Boolean(res && res.fromCache));
+          setStatus('ready');
+        })
+        .catch(err => {
+          if (controller.signal.aborted) return;
+          setErrorMsg(err && err.message ? err.message : 'Koneksi ke server katalog terganggu.');
+          setStatus('error');
+        });
+      return () => controller.abort();
+    }, [simulasi, reloadTick]);
+
+    // Animasi masuk kartu hanya saat data baru tiba, bukan saat menyaring.
+    useEffect(() => {
+      if (status !== 'ready') return;
+      setEntering(true);
+      const t = setTimeout(() => setEntering(false), 900);
+      return () => clearTimeout(t);
+    }, [status]);
+
+    // Buka produk dari tautan ?produk=ID sekali setelah data siap
+    useEffect(() => {
+      if (status !== 'ready' || !pendingProductId.current) return;
+      const match = products.find(p => p.id === pendingProductId.current);
+      pendingProductId.current = null;
+      if (match) setSelectedProduct(match);
+    }, [status, products]);
+
+    // Sinkronkan filter, pencarian, urutan, stok, modal, dan simulasi ke URL
+    useEffect(() => {
+      const t = setTimeout(() => {
+        writeUrlState({
+          query,
+          category,
+          sortBy,
+          inStockOnly,
+          productId: selectedProduct ? selectedProduct.id : null,
+          simulasi
+        });
+      }, 200);
+      return () => clearTimeout(t);
+    }, [query, category, sortBy, inStockOnly, selectedProduct, simulasi]);
+
+    // Hitung jumlah item per kategori
+    const categoryCounts = useMemo(() => {
+      const counts = { all: products.length };
+      for (const p of products) counts[p.category] = (counts[p.category] || 0) + 1;
+      return counts;
+    }, [products]);
+
+    const filteredProducts = useMemo(
+      () => filterAndSortProducts(products, { query: deferredQuery, category, sortBy, inStockOnly }),
+      [products, deferredQuery, category, sortBy, inStockOnly]
+    );
+
+    // Indikator tab kategori aktif yang bergeser halus
+    const updateIndicator = useCallback(() => {
+      const el = tabRefs.current[category];
+      if (!el) return;
+      setIndicator({ left: el.offsetLeft, width: el.offsetWidth, ready: true });
+    }, [category]);
+
+    useLayoutEffect(() => {
+      updateIndicator();
+      window.addEventListener('resize', updateIndicator);
+      return () => window.removeEventListener('resize', updateIndicator);
+    }, [updateIndicator, products.length, status]);
+
+    // Ganti tema tanpa transisi meleber (suppress transitions for 1 frame)
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.classList.add('no-transitions');
+      const nextDark = root.classList.toggle('dark');
+      setDark(nextDark);
+      try { localStorage.setItem('lembah-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+      void root.offsetHeight;
+      requestAnimationFrame(() => root.classList.remove('no-transitions'));
+    }
+
+    function toggleMotion() {
+      const next = document.documentElement.classList.toggle('full-motion');
+      setFullMotion(next);
+      try { localStorage.setItem('lembah-motion', next ? 'full' : 'reduced'); } catch (e) {}
+      showToast(next ? 'Animasi penuh diaktifkan' : 'Animasi dikurangi');
+    }
+
+    function resetFilters() {
+      setQuery('');
+      setCategory('all');
+      setSortBy('popular');
+      setInStockOnly(false);
+    }
+
+    function openProduct(product, event) {
+      const card = event && event.currentTarget.closest('.product-card');
+      returnFocusRef.current = (card && card.querySelector('.btn-ghost')) || (event && event.currentTarget) || null;
+      setSelectedProduct(product);
+    }
+
+    const closeProduct = useCallback(() => setSelectedProduct(null), []);
+
+    function previewState(mode) {
+      resetFilters();
+      if (mode !== simulasi) setSimulasi(mode);
+      else setReloadTick(t => t + 1);
+      if (catalogRef.current) catalogRef.current.scrollIntoView({ behavior: fullMotion ? 'smooth' : 'auto', block: 'start' });
+    }
+
+    function backToNormal() {
+      setSimulasi('');
+      setReloadTick(t => t + 1);
+    }
+
+    function handleCopyLink(product) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('produk', String(product.id));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url.toString())
+          .then(() => showToast('Tautan produk disalin'))
+          .catch(() => showToast('Salin tautan dari bilah alamat'));
+      } else {
+        showToast('Salin tautan dari bilah alamat');
+      }
+    }
+
+    const lockedNames = simulasi === 'habis' ? products.filter(p => p.stock <= 0).map(p => p.title) : [];
+    const noticeText = simulasi
+      ? SIM_NOTES[simulasi] + (lockedNames.length ? ' Produk terkunci: ' + lockedNames.join(' dan ') + '.' : '')
+      : warnings.join(' ');
+    const showNotice = Boolean(simulasi || warnings.length);
+    const hasFilters = Boolean(query.trim() || category !== 'all' || inStockOnly);
+
+    function emptyMessage() {
+      if (!products.length) return 'API tidak mengirim produk apa pun saat ini. Muat ulang atau kembali ke tampilan normal.';
+      const parts = [];
+      if (query.trim()) parts.push('kata kunci "' + query.trim() + '"');
+      if (category !== 'all') parts.push('kategori ' + CATEGORY_MAP[category]);
+      if (inStockOnly) parts.push('filter stok tersedia');
+      return 'Tidak ada produk yang cocok dengan ' + (parts.join(', ') || 'pilihan ini') + '. Coba kata lain atau reset filter.';
+    }
+
+    return h(React.Fragment, null,
+      h('div', { className: 'scroll-progress', 'aria-hidden': 'true' },
+        h('div', { ref: progressRef, className: 'scroll-progress-bar' })
+      ),
+
+      // Header
+      h('header', { className: 'site-header' },
+        h('div', { className: 'wrap header-inner' },
+          h('a', { className: 'brand', href: '#top' },
+            h('img', { className: 'brand-mark', src: './assets/favicon-softscape.png', alt: '', width: 38, height: 38 }),
+            h('span', { className: 'brand-text' },
+              h('span', { className: 'brand-name' }, 'Softscape Deco'),
+              h('span', { className: 'brand-sub' }, 'Katalog Rumah & Dekorasi Lembah Angin')
+            )
+          ),
+
+          h('div', { className: 'header-actions' },
+            h('a', { className: 'nav-back', href: './index.html', title: 'Kembali ke Portofolio Renaldi' },
+              h(Icon, { name: 'back' }),
+              h('span', null, 'Portofolio')
+            ),
+            h('button', {
+              type: 'button',
+              className: 'icon-btn motion-btn',
+              onClick: toggleMotion,
+              'aria-pressed': String(fullMotion),
+              'aria-label': fullMotion ? 'Kurangi animasi' : 'Aktifkan animasi penuh',
+              title: fullMotion ? 'Kurangi animasi' : 'Aktifkan animasi penuh'
+            }, h(Icon, { name: 'wind' })),
+            h('button', {
+              type: 'button',
+              className: 'icon-btn',
+              onClick: toggleTheme,
+              'aria-pressed': String(dark),
+              'aria-label': dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap',
+              title: dark ? 'Mode terang' : 'Mode gelap'
+            }, h(Icon, { name: dark ? 'sun' : 'moon' }))
+          )
+        )
+      ),
+
+      // Main
+      h('main', { id: 'top' },
+        // Hero Editorial Berlapis (5 Depth Planes)
+        h('div', { className: 'wrap' },
+          h('section', {
+            ref: heroRef,
+            className: 'hero',
+            'aria-label': 'Pengantar Softscape Deco',
+            onMouseMove: handleHeroMove,
+            onMouseLeave: handleHeroLeave
+          },
+            h('div', { className: 'hero-scene', 'aria-hidden': 'true' },
+              h('div', { className: 'hero-layer-sky' }),
+              h('div', { className: 'hero-scrim' }),
+              h('div', { className: 'hero-layer-table-wrap' },
+                h('div', { className: 'hero-lamp-glow' }),
+                h('img', { className: 'hero-layer-duck', src: './assets/layer-duck.png', alt: '' }),
+                h('img', { className: 'hero-layer-table', src: './assets/layer-table.png', alt: '' })
+              ),
+              h('div', { className: 'hero-layer-vines-wrap' },
+                h('img', { className: 'hero-layer-vines', src: './assets/layer-vines.png', alt: '' })
+              ),
+              // Daun lembut & kunang-kunang senja
+              [
+                { lx: '30%', ly: '24%', ls: '18px', lt: '8.5s', ld: '-1s', fill: '#779269' },
+                { lx: '14%', ly: '48%', ls: '14px', lt: '11s', ld: '-4s', fill: '#99ae4c' },
+                { lx: '38%', ly: '64%', ls: '16px', lt: '9.5s', ld: '-2.5s', fill: '#d99024' }
+              ].map((lf, idx) =>
+                h('svg', {
+                  key: 'lf' + idx,
+                  className: 'hero-leaf',
+                  viewBox: '0 0 40 22',
+                  style: { '--lx': lf.lx, '--ly': lf.ly, '--ls': lf.ls, '--lt': lf.lt, '--ld': lf.ld }
+                },
+                  h('path', { d: 'M1 21Q4-6 39 2 25 26 1 21', fill: lf.fill }),
+                  h('path', { d: 'M0 21Q11 12 32 5', stroke: '#3c5633', strokeWidth: '1.2', fill: 'none' })
+                )
+              ),
+              [
+                { fx: '22%', fy: '34%', fd: '0s' },
+                { fx: '34%', fy: '52%', fd: '-1.4s' },
+                { fx: '12%', fy: '58%', fd: '-2.8s' },
+                { fx: '28%', fy: '20%', fd: '-0.9s' },
+                { fx: '40%', fy: '42%', fd: '-2.1s' }
+              ].map((ff, idx) =>
+                h('span', {
+                  key: 'ff' + idx,
+                  className: 'hero-firefly',
+                  style: { '--fx': ff.fx, '--fy': ff.fy, '--fd': ff.fd }
+                })
+              )
+            ),
+            h('div', { className: 'hero-content' },
+              h('p', { className: 'hero-kicker hero-stagger', style: { '--stagger': '0ms' } }, 'Dari Lembah Angin ke ruang Anda'),
+              h('h1', { className: 'hero-stagger', style: { '--stagger': '100ms' } }, 'Katalog Dekorasi & Dapur Hangat'),
+              h('p', { className: 'hero-desc hero-stagger', style: { '--stagger': '200ms' } },
+                'Temukan hiasan ruang, perabotan kayu, perlengkapan seduh, dan aroma rumah dalam satu halaman. Harga tampil dalam Rupiah dan pesanan langsung masuk ke draf WhatsApp.'
+              ),
+              h('div', { className: 'hero-meta hero-stagger', style: { '--stagger': '300ms' } },
+                h('span', { className: 'hero-meta-item tabular' },
+                  h(Icon, { name: 'leaf' }),
+                  status === 'ready'
+                    ? products.length + ' produk aktif' + (fromCache ? ' (tersimpan)' : ' dari API')
+                    : status === 'error' ? 'Katalog belum termuat' : 'Menyiapkan katalog...'
+                ),
+                h('span', { className: 'hero-meta-item' },
+                  h(Icon, { name: 'wa' }),
+                  'Pesan langsung tanpa antre tanya foto'
+                )
+              )
+            )
+          )
+        ),
+
+        // Sticky Search & Filter Toolbar
+        h('div', { className: 'toolbar-wrap' },
+          h('div', { className: 'wrap toolbar' },
+            h('div', { className: 'toolbar-top' },
+              h('div', { className: 'search-box' },
+                h(Icon, { name: 'search', className: 'search-icon' }),
+                h('input', {
+                  type: 'search',
+                  className: 'search-input',
+                  value: query,
+                  onChange: (e) => setQuery(e.target.value),
+                  placeholder: 'Cari lampu, vas, kursi, atau aroma...',
+                  'aria-label': 'Cari produk di Softscape Deco',
+                  enterKeyHint: 'search'
+                }),
+                query && h('button', {
+                  type: 'button',
+                  className: 'search-clear',
+                  onClick: () => setQuery(''),
+                  'aria-label': 'Hapus kata pencarian'
+                }, h(Icon, { name: 'close' }))
+              ),
+
+              h('select', {
+                className: 'sort-select',
+                value: sortBy,
+                onChange: (e) => setSortBy(e.target.value),
+                'aria-label': 'Urutkan produk'
+              },
+                h('option', { value: 'popular' }, 'Urutkan: Terpopuler'),
+                h('option', { value: 'price-asc' }, 'Harga: Termurah'),
+                h('option', { value: 'price-desc' }, 'Harga: Termahal'),
+                h('option', { value: 'name-asc' }, 'Nama: A–Z')
+              ),
+
+              h('button', {
+                type: 'button',
+                className: 'stock-toggle',
+                'aria-pressed': String(inStockOnly),
+                onClick: () => setInStockOnly(v => !v)
+              },
+                h('span', { className: 'stock-dot', 'aria-hidden': 'true' }),
+                'Stok tersedia'
+              )
+            ),
+
+            h('div', { className: 'toolbar-bottom' },
+              h('div', { className: 'cat-tabs-scroll' },
+                h('div', { className: 'cat-tabs', role: 'group', 'aria-label': 'Filter kategori produk' },
+                  h('span', {
+                    className: 'cat-indicator',
+                    'aria-hidden': 'true',
+                    style: {
+                      width: indicator.width + 'px',
+                      transform: 'translateX(' + indicator.left + 'px)',
+                      opacity: indicator.ready ? 1 : 0
+                    }
+                  }),
+                  CATEGORIES.map(cat =>
+                    h('button', {
+                      key: cat.slug,
+                      ref: (el) => { tabRefs.current[cat.slug] = el; },
+                      type: 'button',
+                      'aria-pressed': String(category === cat.slug),
+                      className: 'pill' + (category === cat.slug ? ' active' : ''),
+                      onClick: () => setCategory(cat.slug)
+                    },
+                      cat.label,
+                      status === 'ready' && h('span', { className: 'pill-count tabular' }, categoryCounts[cat.slug] || 0)
+                    )
+                  )
+                )
+              ),
+
+              h('p', { className: 'result-summary tabular', 'aria-live': 'polite' },
+                status === 'loading'
+                  ? 'Memuat data dari DummyJSON...'
+                  : status === 'error'
+                    ? 'Gagal memuat data'
+                    : 'Menampilkan ' + filteredProducts.length + ' dari ' + products.length + ' produk'
+              )
+            )
+          )
+        ),
+
+        // Area Produk (Loading / Error / Empty / Ready)
+        h('section', { ref: catalogRef, className: 'wrap catalog-section', 'aria-label': 'Daftar produk' },
+          showNotice && h('div', { className: 'notice-strip', role: 'status' },
+            h(Icon, { name: 'info' }),
+            h('p', null, noticeText),
+            h('button', { type: 'button', className: 'notice-reset', onClick: backToNormal }, 'Kembali ke tampilan normal')
+          ),
+
+          status === 'loading' && h(SkeletonGrid),
+
+          status === 'error' && h('div', { className: 'state-card', role: 'alert' },
+            h('img', { className: 'state-art', src: './assets/layer-duck-helper.png', alt: 'Ilustrasi bebek memeriksa rak katalog', width: 172, height: 172 }),
+            h('h2', null, 'Katalog belum berhasil dimuat'),
+            h('p', null, errorMsg + ' Periksa koneksi internet Anda lalu coba muat ulang.'),
+            h('div', { className: 'state-actions' },
+              h('button', {
+                type: 'button',
+                className: 'btn btn-primary',
+                onClick: () => setReloadTick(t => t + 1)
+              }, h(Icon, { name: 'refresh' }), 'Muat ulang katalog'),
+              simulasi && h('button', { type: 'button', className: 'btn btn-ghost', onClick: backToNormal }, 'Tampilan normal')
+            )
+          ),
+
+          status === 'ready' && filteredProducts.length === 0 && h('div', { className: 'state-card' },
+            h('img', { className: 'state-art', src: './assets/layer-duck-helper.png', alt: 'Ilustrasi bebek mencari produk dengan kaca pembesar', width: 172, height: 172 }),
+            h('h2', null, products.length ? 'Produk tidak ditemukan' : 'Katalog sedang kosong'),
+            h('p', null, emptyMessage()),
+            h('div', { className: 'state-actions' },
+              products.length || hasFilters
+                ? h('button', { type: 'button', className: 'btn btn-primary', onClick: resetFilters }, 'Reset semua filter')
+                : h('button', { type: 'button', className: 'btn btn-primary', onClick: backToNormal }, h(Icon, { name: 'refresh' }), 'Muat ulang katalog')
+            )
+          ),
+
+          status === 'ready' && filteredProducts.length > 0 && h('div', { className: 'product-grid' + (entering ? ' is-entering' : '') },
+            filteredProducts.map((product, idx) => {
+              const outOfStock = product.stock <= 0;
+              const lowStock = product.stock > 0 && product.stock <= 5;
+              return h('article', { key: product.id, className: 'product-card' + (outOfStock ? ' is-out' : ''), style: { '--i': Math.min(idx, 8) } },
+                h('div', {
+                  className: 'card-media',
+                  onClick: (e) => openProduct(product, e)
+                },
+                  h(SafeImg, { key: product.thumbnail || 'none', src: product.thumbnail, alt: product.title, loading: idx < 6 ? 'eager' : 'lazy' }),
+                  h('div', { className: 'card-badges' },
+                    h('span', { className: 'badge badge-cat' }, CATEGORY_MAP[product.category] || product.category),
+                    outOfStock
+                      ? h('span', { className: 'badge badge-out' }, 'Stok habis')
+                      : lowStock
+                        ? h('span', { className: 'badge badge-low tabular' }, 'Sisa ' + product.stock)
+                        : null
+                  )
+                ),
+
+                h('div', { className: 'card-body' },
+                  h('div', { className: 'card-meta-row' },
+                    h('span', null, product.brand || 'Softscape Kurasi'),
+                    h('span', { className: 'rating tabular', 'aria-label': 'Rating ' + product.rating + ' dari 5' },
+                      h(Icon, { name: 'star' }),
+                      Number(product.rating).toFixed(1).replace('.', ',')
+                    )
+                  ),
+
+                  h('h3', {
+                    className: 'card-title',
+                    onClick: (e) => openProduct(product, e)
+                  }, product.title),
+
+                  h('p', { className: 'card-desc' }, product.description),
+
+                  h('div', { className: 'card-footer' },
+                    h('div', { className: 'price-row' },
+                      h('span', { className: 'price tabular' }, toIdr(product.price)),
+                      h('span', { className: 'stock-label tabular' + (outOfStock ? ' out' : '') },
+                        outOfStock ? 'Habis' : 'Stok ' + product.stock
+                      )
+                    ),
+
+                    h('div', { className: 'card-actions' },
+                      outOfStock
+                        ? h('button', { type: 'button', className: 'btn btn-primary', disabled: true }, 'Stok habis')
+                        : h('a', {
+                            className: 'btn btn-primary',
+                            href: buildWhatsAppUrl(product, 1),
+                            target: '_blank',
+                            rel: 'noopener noreferrer',
+                            'aria-label': 'Pesan ' + product.title + ' via WhatsApp'
+                          }, h(Icon, { name: 'wa' }), 'Pesan WA'),
+
+                      h('button', {
+                        type: 'button',
+                        className: 'btn btn-ghost',
+                        onClick: (e) => openProduct(product, e),
+                        'aria-label': 'Lihat detail ' + product.title
+                      }, h(Icon, { name: 'eye' }))
+                    )
+                  )
+                )
+              );
+            })
+          ),
+
+          // Catatan Keputusan Bisnis (Studi Kasus DSF #5)
+          h('aside', { className: 'decision-card', 'aria-label': 'Keputusan bisnis katalog' },
+            h('div', null,
+              h('h2', null, 'Keputusan Bisnis: Harga Rupiah & Kunci Stok Habis'),
+              h('p', null,
+                'Data API DummyJSON memakai dolar AS yang membingungkan pembeli UMKM lokal, sehingga seluruh harga otomatis dikonversi ke Rupiah (kurs Rp16.000, dibulatkan ke ribuan terdekat). Selain itu, produk berstatus stok habis otomatis menonaktifkan tombol pesan agar admin WhatsApp tidak kebanjiran pertanyaan untuk barang yang sedang kosong.'
+              ),
+              h('div', { className: 'decision-pills' },
+                h('span', { className: 'decision-pill' }, 'React 18'),
+                h('span', { className: 'decision-pill' }, 'DummyJSON REST API'),
+                h('span', { className: 'decision-pill' }, 'Draf WhatsApp otomatis')
+              )
+            ),
+            h('div', { className: 'state-preview' },
+              h('span', { className: 'state-preview-label', id: 'state-preview-label' }, 'Pratinjau kondisi katalog'),
+              h('div', { className: 'state-pills', role: 'group', 'aria-labelledby': 'state-preview-label' },
+                SIMULATIONS.map(s =>
+                  h('button', {
+                    key: s.mode || 'normal',
+                    type: 'button',
+                    className: 'state-pill',
+                    'aria-pressed': String(simulasi === s.mode),
+                    onClick: () => previewState(s.mode)
+                  }, s.label)
+                )
+              )
+            )
+          )
+        )
+      ),
+
+      // Footer
+      h('footer', { className: 'site-footer' },
+        h('div', { className: 'wrap footer-inner' },
+          h('span', null, '© Softscape Deco. Studi kasus katalog oleh Renaldi Bagas Raditya'),
+          h('div', { className: 'footer-links' },
+            h('a', { href: './index.html' }, 'Kembali ke Portofolio'),
+            h('a', { href: '#top' }, 'Ke atas')
+          )
+        )
+      ),
+
+      selectedProduct && h(ProductModal, {
+        product: selectedProduct,
+        onClose: closeProduct,
+        onCopyLink: handleCopyLink,
+        returnFocus: returnFocusRef
+      }),
+
+      toast && h('div', { className: 'toast', role: 'status', 'aria-live': 'polite' }, toast)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+})();
+</script>
+</body>
+</html>

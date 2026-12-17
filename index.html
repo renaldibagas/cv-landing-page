@@ -129,7 +129,7 @@ h2{font-size:clamp(38px,4.3vw,64px);margin:8px 0 26px}
 .tag{display:inline-flex;color:var(--green);background:var(--faint);padding:5px 13px;border-radius:24px;font-size:14px;font-weight:600}
 
 .projects .block{padding-block:84px 106px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px}
 .card{background:var(--panel);border:1px solid var(--line);overflow:hidden;border-radius:24px;box-shadow:0 10px 30px #1337270a;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
 .details{display:flex;flex:1;flex-direction:column;gap:15px;padding:25px}
 h3{font-size:30px}
@@ -244,18 +244,17 @@ footer.wrap{background:var(--paper);border-radius:40px;padding:10px 25px;positio
 .projects .grid{margin-top:86px;align-items:stretch}
 .stops{position:absolute;inset:0;pointer-events:none}
 .stop{height:100svh;scroll-snap-stop:always}
-.projects.pinned{height:300svh}
+.projects.pinned{height:400svh}
 .card{transition:transform .6s cubic-bezier(.2,.8,.24,1),box-shadow .55s,border-color .55s;box-shadow:0 15px 40px #19261926}
 .art{aspect-ratio:16/9;overflow:hidden;background:var(--faint);border-bottom:1px solid var(--line)}
 .art img{display:block;width:100%;height:100%;object-fit:cover}
 .card.here{border-color:var(--green);box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--green),0 15px 42px #19382640;transform:translateY(-8px)}
 .card .tags{margin-top:auto}
-@media(min-width:761px) and (max-width:940px){
- .projects .grid{gap:14px}
- .projects .details{padding:13px;gap:10px}
- .details p{font-size:14px;line-height:1.5}
- .links{gap:8px}.links a{font-size:13px}
- .tags .tag{font-size:12px;padding:4px 7px}
+/* Layar menengah: dua kolom agar empat kartu tidak terjepit. measure() membaca kotak kartu, jadi titik bebek ikut tata letak ini. */
+@media(min-width:761px) and (max-width:1120px){
+ .grid,.projects .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+ .projects .details{padding:18px 20px;gap:11px}
+ .projects .art{aspect-ratio:2/1}
 }
 .card .links{margin-top:0}
 .projects:not(.pinned) .block{position:relative}
@@ -797,7 +796,7 @@ html:not(.full-motion) #duck :is(.head,.eye){animation:none!important}
  </svg>
  </div>
 </div>
-<section id="project" class="projects"><div class="stops" aria-hidden="true"><div class="stop"></div><div class="stop"></div><div class="stop"></div></div>
+<section id="project" class="projects"><div class="stops" aria-hidden="true"><div class="stop"></div><div class="stop"></div><div class="stop"></div><div class="stop"></div></div>
  <div class="wrap block">
   <div class="project-heading">
    <div><p class="kicker">Jejak karya</p><h2>Project pilihan</h2></div>
@@ -913,6 +912,13 @@ const whatsapp = '6289652646027';
 const github = 'https://github.com/renaldibagas/';
 const projects = [
   {
+    title:'Katalog Produk Interaktif',
+    description:'Softscape Deco, katalog UMKM dekorasi rumah berbasis React dengan data live DummyJSON, pencarian, filter kategori, harga Rupiah, dan tombol pesan otomatis ke WhatsApp.',
+    stack:['React','REST API'],
+    links:[['Buka Katalog','./katalog.html']],
+    alt:'Tampilan katalog Softscape Deco dengan nuansa Lembah Angin', image:'./assets/hero-softscape.jpg'
+  },
+  {
     title:'Mangrove GO',
     description:'Panduan dua bahasa untuk menjelajahi Wonorejo. Pindai QR, dengarkan cerita, dan ikuti kuis secara luring setelah unduhan awal.',
     stack:['React','Hono','IndexedDB'],
@@ -946,11 +952,11 @@ function card(project, index) {
   const print = document.createElement('div');
   print.className = 'print-heading';
   print.setAttribute('aria-hidden','true');
-  print.innerHTML = '<span>'+['01 / Wonorejo','02 / Komunitas','03 / Belajar'][index]+'</span><svg class="print-mark" viewBox="0 0 90 37"><use href="#'+['print-mangrove','print-portal','print-study'][index]+'"/></svg>';
+  print.innerHTML = '<span>'+['01 / Softscape','02 / Wonorejo','03 / Komunitas','04 / Belajar'][index]+'</span><svg class="print-mark" viewBox="0 0 90 37"><use href="#'+['print-mangrove','print-mangrove','print-portal','print-study'][index]+'"/></svg>';
   const art = document.createElement('div');
   art.className = 'art';
   const cover = new Image();
-  cover.src = asset(project.image);
+  cover.src = project.image.startsWith('--') ? asset(project.image) : project.image;
   cover.alt = project.alt;
   cover.width = 768;
   cover.height = 432;
@@ -1129,13 +1135,18 @@ function measure() {
   const pTop=top(projectsSection), cTop=top($('.contact-page'));
   const vw=document.documentElement.clientWidth;
   const mid = element => element.x + element.w*.84;
+  // Grid 2x2 (761–1120px) yang tidak dipin: baris atas di awal dan baris bawah di akhir rentang gulir
+  // bebas section ini, karena scroll-snap mandatory menolak posisi di luar rentang tersebut.
+  const rows=!wide && !narrow.matches && cards.some(card=>box(card).y!==box(cards[0]).y);
+  const freeScroll=Math.max(0,projectsSection.offsetHeight-vh), rowStep=Math.min(64,freeScroll/3);
   resting=[
     {at:0,x:hero.x+hero.w*.52,y:hero.y+hero.h*.64,s:.62},
     {at:bio.y,x:mid(skills),y:skills.y-bio.y+(narrow.matches?34:14),s:.64},
     ...cards.map((card,i)=>{
       const q=box(card), marker=$('.stops').children[i];
       const y=wide ? q.y-box(block).y : q.y;
-      const at=wide ? top(marker) : narrow.matches ? (i===0 ? pTop : q.y-(vh-q.h)/2) : pTop+i*Math.max(55,(block.offsetHeight-vh)/2);
+      const at=wide ? top(marker) : narrow.matches ? (i===0 ? pTop : q.y-(vh-q.h)/2)
+        : rows ? pTop+(i<2 ? rowStep*i : freeScroll-rowStep*(3-i)) : pTop+i*Math.max(55,(block.offsetHeight-vh)/2);
       return {at,x:narrow.matches && i===1 ? q.x+q.w*.16 : mid(q),y:(wide ? y : y-at)+(wide ? 1 : 9),s:wide ? Math.min(.55, .082*vh/duck.offsetHeight) : .62};
     }),
     {at:cTop,x:mid(box($('.contact'))),y:top($('.contact'))-cTop+14,s:.67}
@@ -1199,7 +1210,7 @@ addEventListener('keydown',event=>{
   if(['Tab','PageUp','PageDown','ArrowUp','ArrowDown','Home','End',' '].includes(event.key))stopGlide();
 });
 addEventListener('popstate',stopGlide);
-const destinations={'#beranda':0,'#tentang':1,'#keahlian':1,'#project':2,'#kontak':5};
+const destinations={'#beranda':0,'#tentang':1,'#keahlian':1,'#project':2,'#kontak':6};
 document.querySelectorAll('a[href^="#"]').forEach(link=>{
   link.addEventListener('click',event=>{
     const index=destinations[link.hash];
@@ -1249,7 +1260,7 @@ function update(now) {
   const departure=i===0 && !limited ? 4*t*(1-t)*(1-t) : 0;
   const y=from.y+(to.y-from.y)*t-Math.min(layout.height*.26,layout.heroH*.66)*departure;
   const clearance=Math.max(0,Math.min(from.y-layout.duckH*from.s,to.y-layout.duckH*to.s)-10);
-  const lift=projectsSection.classList.contains('pinned') && i>=2 && i<=3
+  const lift=projectsSection.classList.contains('pinned') && i>=2 && i<=4
     ? -12 : Math.min(layout.height*.14,48+Math.abs(dx)*.20,clearance);
   const bend=Math.max(0,1-Math.abs(dx)/145)*Math.min(95,layout.width*.14);
   let x=from.x+dx*t-bend*arc-Math.min(layout.width*.24,layout.heroW*.80)*departure;
