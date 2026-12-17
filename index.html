@@ -596,9 +596,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <style id="windmerge-style">
 .landscape-mill{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
-.landscape-rotor{transform-box:view-box;transform-origin:0px 0px;animation:landscape-rotor-turn 19s infinite linear}
+.landscape-rotor{transform-box:view-box;transform-origin:0px 0px}
+html .landscape-rotor{animation:landscape-rotor-turn 14s infinite linear!important}
 @keyframes landscape-rotor-turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.landscape-rotor{animation:none!important}}
+html:not(.full-motion) .landscape-rotor{animation-play-state:paused!important}
 </style>
 </head>
 <body>
