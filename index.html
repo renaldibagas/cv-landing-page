@@ -601,6 +601,75 @@ html .landscape-rotor{animation:landscape-rotor-turn 14s infinite linear!importa
 @keyframes landscape-rotor-turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 html:not(.full-motion) .landscape-rotor{animation-play-state:paused!important}
 </style>
+<style id="duck-anime-motion">
+#duck svg{overflow:hidden}
+#duck .duck-bank{transform-box:view-box;transform-origin:50% 88%;transition:transform .19s ease-out}
+#duck[data-duck-pose="flight"] .duck-bank{transform:rotate(-8deg) skewX(3deg)}
+#duck[data-duck-pose="flight"].duck-returning .duck-bank{transform:rotate(6deg) skewX(-2deg)}
+#duck .waddle{transform-origin:50% 99%;animation:duckCheer 1.65s ease-in-out infinite}
+#duck .head{transform-origin:50% 95%;animation:duckLook 3.3s ease-in-out infinite}
+#duck .waddle .wing{transform-origin:13% 38%;animation:duckIdleWing 1.65s ease-in-out infinite}
+#duck .duck-scarf{transform-box:fill-box;transform-origin:33% 4%;animation:duckIdleScarf 1.65s ease-in-out infinite}
+#duck .foot,#duck.travelling .foot{animation:none}
+#duck .duck-far-wing{transform-box:fill-box;transform-origin:85% 50%;opacity:0}
+#duck .duck-ticks{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+#duck.travelling .waddle{animation-play-state:running}
+
+#duck[data-duck-pose="launch"] .waddle{animation:duckLaunch .18s both}
+#duck[data-duck-pose="launch"] .head{animation:duckLaunchHead .18s both}
+#duck[data-duck-pose="launch"] .wing{animation:duckLaunchWing .18s both}
+#duck[data-duck-pose="launch"] .duck-far-wing{animation:duckLaunchFar .18s both}
+#duck[data-duck-pose="launch"] .duck-scarf{animation:duckLaunchScarf .18s both}
+#duck[data-duck-pose="launch"] .eye{animation:duckSqueeze .18s both}
+#duck[data-duck-pose="launch"] .foot{animation:duckLaunchFoot .18s both}
+#duck[data-duck-pose="launch"] .duck-ticks{animation:duckTakeoffTicks .18s both}
+
+#duck[data-duck-pose="flight"] .waddle{animation:duckAir .32s infinite}
+#duck[data-duck-pose="flight"] .head{animation:duckAirHead .32s infinite}
+#duck[data-duck-pose="flight"] .wing{animation:duckPowerStroke .32s infinite}
+#duck[data-duck-pose="flight"] .duck-far-wing{animation:duckFarStroke .32s infinite}
+#duck[data-duck-pose="flight"] .duck-scarf{animation:duckSlipstream .32s infinite}
+#duck[data-duck-pose="flight"] .foot{animation:duckTuck .32s infinite}
+
+#duck[data-duck-pose="land"] .waddle{animation:duckTouchdown .46s both}
+#duck[data-duck-pose="land"] .head{animation:duckLandHead .46s both}
+#duck[data-duck-pose="land"] .wing{animation:duckBrakeWing .46s both}
+#duck[data-duck-pose="land"] .duck-far-wing{animation:duckBrakeFar .46s both}
+#duck[data-duck-pose="land"] .duck-scarf{animation:duckLandScarf .46s both}
+#duck[data-duck-pose="land"] .eye{animation:duckSqueeze .25s both}
+#duck[data-duck-pose="land"] .foot{animation:duckPlant .46s both}
+#duck[data-duck-pose="land"] .duck-ticks{animation:duckLandTicks .22s both}
+
+@keyframes duckCheer{0%,100%{transform:none}18%{transform:scale(1.055,.955)}39%{transform:translateY(-5px) scale(.98,1.035)}57%{transform:translateY(-2px) scale(1.016,.99)}72%{transform:none}}
+@keyframes duckLook{0%,100%{transform:none}18%{transform:rotate(-8deg) translateY(2px)}32%,50%{transform:rotate(5deg)}63%{transform:rotate(-3deg)}75%{transform:none}}
+@keyframes duckIdleWing{0%,100%{transform:none}28%{transform:rotate(-16deg) scale(1.035)}44%{transform:rotate(6deg)}60%{transform:none}}
+@keyframes duckIdleScarf{0%,100%{transform:none}33%{transform:rotate(-19deg)}54%{transform:rotate(8deg)}72%{transform:none}}
+
+@keyframes duckLaunch{from{transform:var(--duck-from,none)}30%{transform:translateX(3px) scale(1.16,.77);animation-timing-function:cubic-bezier(.16,.76,.35,1)}72%{transform:translate(-3px,-7px) scale(.88,1.075)}to{transform:translateY(-4px) scale(.96,1.055)}}
+@keyframes duckLaunchHead{from{transform:var(--duck-from,none)}36%{transform:translate(4px,5px) rotate(13deg)}73%{transform:translate(-4px,-1px) rotate(-13deg)}to{transform:rotate(-6deg)}}
+@keyframes duckLaunchWing{from{transform:var(--duck-from,none)}26%{transform:rotate(24deg) scale(.92,.9)}67%{transform:rotate(-55deg) scale(1.16,1.07)}to{transform:rotate(-38deg) scale(1.1,1.04)}}
+@keyframes duckLaunchFar{from{transform:var(--duck-from,none);opacity:var(--duck-from-opacity,0)}30%{opacity:0}67%{transform:translateX(-1px) rotate(37deg) scale(1.04,1);opacity:.96}to{transform:rotate(25deg);opacity:.92}}
+@keyframes duckLaunchScarf{from{transform:var(--duck-from,none)}41%{transform:rotate(21deg)}82%{transform:rotate(-53deg) scaleY(1.1)}to{transform:rotate(-34deg)}}
+@keyframes duckLaunchFoot{from{transform:var(--duck-from,none)}32%{transform:scale(1.1,.94)}to{transform:translate(5px,-10px) rotate(-19deg)}}
+
+@keyframes duckAir{0%,100%{transform:translateY(-4px) scale(.96,1.055)}24%{transform:translateY(-7px) scale(.93,1.065)}48%{transform:translateY(1px) scale(1.07,.94)}76%{transform:translateY(-1px) scale(1.015,.995)}}
+@keyframes duckAirHead{0%,100%{transform:rotate(-6deg)}30%{transform:translate(-2px,2px) rotate(1deg)}53%{transform:translate(2px,-1px) rotate(-9deg)}77%{transform:rotate(-4deg)}}
+@keyframes duckPowerStroke{0%,100%{transform:rotate(-38deg) scale(1.1,1.04)}24%{transform:rotate(-52deg) scale(1.12,1.04);animation-timing-function:cubic-bezier(.55,.05,.8,.45)}43%{transform:rotate(28deg) scale(1.03,.86);animation-timing-function:cubic-bezier(.16,.74,.38,1)}55%{transform:rotate(20deg) scale(1.03,.94)}72%{transform:rotate(-7deg) scale(.94,.94)}}
+@keyframes duckFarStroke{0%,100%{transform:rotate(25deg);opacity:.92}29%{transform:rotate(37deg) scale(1.05);opacity:.95}53%{transform:rotate(-24deg) scale(.91,.85);opacity:.42}72%{transform:rotate(-4deg) scale(.96);opacity:.72}}
+@keyframes duckSlipstream{0%,100%{transform:rotate(-34deg)}26%{transform:rotate(-49deg) scaleY(1.1)}54%{transform:rotate(-23deg)}77%{transform:rotate(-43deg)}}
+@keyframes duckTuck{0%,100%{transform:translate(5px,-10px) rotate(-19deg)}40%{transform:translate(6px,-8px) rotate(-11deg)}71%{transform:translate(4px,-6px) rotate(-15deg)}}
+
+@keyframes duckTouchdown{from{transform:var(--duck-from,none);animation-timing-function:cubic-bezier(.5,0,.78,.7)}19%{transform:translateY(2px) scale(1.17,.77);animation-timing-function:cubic-bezier(.11,.7,.27,1)}43%{transform:translateY(-8px) scale(.94,1.045)}66%{transform:translateY(1px) scale(1.065,.95)}83%{transform:translateY(-2px) scale(.99,1.015)}to{transform:none}}
+@keyframes duckLandHead{from{transform:var(--duck-from,none)}23%{transform:translate(-3px,6px) rotate(-12deg)}48%{transform:translate(0,-2px) rotate(10deg)}70%{transform:rotate(-5deg)}90%,100%{transform:none}}
+@keyframes duckBrakeWing{from{transform:var(--duck-from,none)}18%{transform:rotate(-51deg) scale(1.16,1.05)}43%{transform:rotate(18deg) scale(.95)}66%{transform:rotate(-16deg)}83%{transform:rotate(4deg)}to{transform:none}}
+@keyframes duckBrakeFar{from{transform:var(--duck-from,none);opacity:var(--duck-from-opacity,0)}18%{transform:rotate(34deg);opacity:.96}50%{transform:rotate(-11deg) scale(.94);opacity:.3}70%,100%{transform:none;opacity:0}}
+@keyframes duckLandScarf{from{transform:var(--duck-from,none)}24%{transform:rotate(32deg)}48%{transform:rotate(-34deg)}72%{transform:rotate(13deg)}to{transform:none}}
+@keyframes duckPlant{from{transform:var(--duck-from,none)}20%{transform:scale(1.09,.92)}46%{transform:translateY(-4px) rotate(-7deg)}70%,100%{transform:none}}
+@keyframes duckSqueeze{0%,100%{transform:scaleY(1)}38%,49%{transform:scaleY(.08)}72%{transform:scaleY(1.08)}}
+@keyframes duckTakeoffTicks{0%,37%{opacity:0;transform:translate(-6px,3px) scale(.76)}62%{opacity:.84}to{opacity:0;transform:translate(5px,-3px)}}
+@keyframes duckLandTicks{0%,22%{opacity:0;transform:translateY(1px) scale(.65)}43%{opacity:.9}to{opacity:0;transform:translateY(-3px) scale(1.1)}}
+html:not(.full-motion) #duck :is(.head,.eye){animation:none!important}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -713,10 +782,10 @@ html:not(.full-motion) .landscape-rotor{animation-play-state:paused!important}
  <section id="keahlian" class="skills reveal">
   <div class="folio-line" aria-hidden="true"><span>Bekal perjalanan</span><span>01 — 04</span></div>
   <h2>Keahlian</h2>
-  <div class="category">Fokus <span><span class="tag">Full Stack Developer</span></span></div>
-  <div class="category">Antarmuka <span><span class="tag">React JS</span></span></div>
-  <div class="category">Server <span><span class="tag">Express JS</span></span></div>
-  <div class="category">Basis data <span><span class="tag">PostgreSQL</span></span></div>
+  <div class="category">Focus <span><span class="tag">Full Stack Developer</span></span></div>
+  <div class="category">Frontend <span><span class="tag">React.js</span></span></div>
+  <div class="category">Backend <span><span class="tag">Express.js</span></span></div>
+  <div class="category">Database <span><span class="tag">PostgreSQL</span></span></div>
   <div class="journal-signoff" aria-hidden="true"><svg viewBox="0 0 55 27" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 9h33q12 0 10-5t-9-1M8 15h39m-34 6h16q10 0 8 4"/></svg><span>Terus belajar, terus bertumbuh.</span></div>
  </section>
  <svg class="pressed-sprig" viewBox="0 0 138 202" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
@@ -814,12 +883,15 @@ html:not(.full-motion) .landscape-rotor{animation-play-state:paused!important}
    <path class="foot back" d="M46 133q-12 2-18 10-2 5 6 4 5 6 10 2 11 3 18-5l-3-12Z"/>
    <path class="foot" d="M83 132q-16 5-18 14 0 4 7 3 5 6 11 1 12 4 18-4l-3-14Z"/>
   </g>
+  <g class="duck-ticks" fill="none" stroke="#b87520" stroke-width="2.5"><path d="M113 144l8-5m0 8 10-2M16 134l-5-4"/></g>
+  <g class="duck-bank">
   <g class="waddle">
+   <path class="duck-far-wing" fill="url(#down)" d="M43 103Q25 95 12 99l5 8-8-1q8 17 20 18 10 3 19-4Z"/>
    <path fill="url(#down)" d="M48 79C9 110 33 146 78 144q49 1 62-37l6-17q-10 9-23 6-19-17-45-17Z"/>
    <path fill="#fff3a1" stroke="none" d="M46 96q-22 41 36 42c33-8 3-38-36-42"/>
    <path class="wing" fill="url(#down)" d="M82 105q11-11 27-4 13 5 24-2 0 9-7 15l4 1q-10 15-20 12-19 6-31-6"/>
    <path fill="#30684d" d="M42 85l-3 10q24 20 65 1l-2-11Z"/>
-   <path fill="#549263" d="M87 98q-5 15-1 24l8-6 9 1-9-20Z"/>
+   <path class="duck-scarf" fill="#549263" d="M87 98q-5 15-1 24l8-6 9 1-9-20Z"/>
    <g class="head">
     <path fill="url(#down)" d="M63 21Q47 15 51 6q15 1 22 11 0-10 13-12l-3 14q27 5 32 30 5 19-1 26l6-1q-10 22-44 24-42 4-54-20-8-16 0-31Q32 23 63 21Z"/>
     <path d="M33 42q5-10 18-12" stroke="#fffab7" stroke-width="6" fill="none"/>
@@ -830,6 +902,7 @@ html:not(.full-motion) .landscape-rotor{animation-play-state:paused!important}
     <path fill="url(#bill)" d="M45 69q10-8 20 0 13 6 3 12-17 12-38-2-6-5 2-6Z"/>
     <path d="M32 78q15 4 31-1" fill="none" stroke-width="2"/>
    </g>
+  </g>
   </g>
  </svg>
 </div>
@@ -969,6 +1042,50 @@ document.querySelectorAll('.reveal').forEach(element => reveal.observe(element))
 
 // Enam titik tujuan di layar. Perubahan tujuan selalu berangkat dari posisi terakhir.
 const duck = $('#duck');
+// Pose SVG mengikuti perubahan fase, terpisah dari jam gulir.
+const duckParts = [...duck.querySelectorAll('.waddle,.head,.wing,.duck-far-wing,.duck-scarf,.foot')];
+let duckPose='', duckQuiet=0, duckMovedAt=0;
+function setDuckPose(pose) {
+  if(pose===duckPose)return;
+  if(pose==='launch' || pose==='land') {
+    const poses=duckParts.map(part=>{
+      const style=getComputedStyle(part);
+      return {transform:style.transform,opacity:style.opacity};
+    });
+    duckParts.forEach((part,index)=>{
+      part.style.setProperty('--duck-from',poses[index].transform);
+      if(part.classList.contains('duck-far-wing'))part.style.setProperty('--duck-from-opacity',poses[index].opacity);
+    });
+  }
+  duckPose=pose;
+  duck.dataset.duckPose=pose;
+}
+duck.querySelector('.waddle').addEventListener('animationend',event=>{
+  if(event.animationName==='duckLaunch' && duckPose==='launch')setDuckPose('flight');
+  if(event.animationName==='duckTouchdown' && duckPose==='land')setDuckPose('');
+});
+function settleDuckWhenQuiet() {
+  const remaining=85-(performance.now()-duckMovedAt);
+  duckQuiet=remaining>0 ? setTimeout(settleDuckWhenQuiet,remaining) : 0;
+  if(!duckQuiet && !glide && (duckPose==='launch' || duckPose==='flight'))setDuckPose('land');
+}
+function actDuck(now,delta,controlled,limited) {
+  if(limited) {
+    clearTimeout(duckQuiet);
+    duckQuiet=0;
+    setDuckPose('');
+    return;
+  }
+  if(controlled && !glide) {
+    if(duckPose==='launch' || duckPose==='flight')setDuckPose('land');
+    return;
+  }
+  if(!controlled && Math.abs(delta)<.15)return;
+  if(Math.abs(delta)>.75)duck.classList.toggle('duck-returning',delta<0);
+  if(duckPose!=='launch' && duckPose!=='flight')setDuckPose('launch');
+  duckMovedAt=now;
+  if(!duckQuiet)duckQuiet=setTimeout(settleDuckWhenQuiet,85);
+}
 const cards = [...document.querySelectorAll('.card')];
 const projectsSection = $('#project');
 
@@ -1161,6 +1278,7 @@ function update(now) {
   lastX=x;
   const flying=!limited && (controlled || Math.abs(speed)>.018 || arc>.035);
   duck.classList.toggle('travelling',flying);
+  actDuck(now,track-before,controlled,limited);
   duck.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+scale+') rotate('+tilt+'deg)';
   duck.style.visibility='visible';
   const reveal=clamp((track-(narrow.matches?layout.heroRevealAt:0))/Math.min(96,layout.height*.12),0,1);
