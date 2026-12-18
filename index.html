@@ -32,9 +32,8 @@ svg{display:block;overflow:visible}
 .round:hover{background:var(--panel)}
 /* Empat lukisan terpisah. Kamera mengikuti progres gulir, bukan nomor halaman. */
 body{isolation:isolate}
-html{scroll-padding:0;scroll-snap-type:y mandatory}
-html.gliding{scroll-snap-type:none;scroll-behavior:auto}
-.hero,.bio-page,.contact-page,.stop{scroll-snap-align:start}
+/* Gulir bawaan peramban: tanpa scroll-snap dan tanpa pembajakan roda. */
+html.gliding{scroll-behavior:auto}
 .hero{display:flex;flex-direction:column;position:relative;overflow:hidden}
 .hero,.bio-page,.contact-page{min-height:100svh;height:auto;max-height:none}
 .scenery,.ambience,.sky,.hills,.field,.twilight,.mistlight{position:absolute;inset:0;pointer-events:none}
@@ -114,8 +113,6 @@ h1 em:after{content:".";color:var(--gold)}
 .ambience{mask-image:linear-gradient(to right,transparent 36%,black 58%),linear-gradient(black 14%,transparent 22% 74%,black 85%)}.leaf svg{width:100%;animation:tumble 4.2s infinite alternate ease-in-out}
 @keyframes rush{0%{transform:translate(0,10vh)}34%{transform:translate(40vw,-6vh)}71%{transform:translate(81vw,7vh)}100%{transform:translate(112vw,-10vh)}}
 @keyframes tumble{0%{transform:rotate(-80deg) rotateX(0)}100%{transform:rotate(220deg) rotateX(210deg)}}
-.scroll{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:grid;place-items:center;width:44px;height:44px;background:#fff9ebdc;border-radius:50%;box-shadow:0 5px 22px #1d34272b;color:#183930}
-.scroll svg{animation:down .85s infinite alternate}
 
 /* Bagian isi */
 .block{padding-block:clamp(76px,8vw,126px)}
@@ -163,8 +160,21 @@ footer .icon{transform:rotate(180deg);width:18px}
 .eye{animation:blink 4s infinite}
 .foot{animation:step 1.15s infinite alternate}
 .foot.back{animation-delay:-1.15s}
-#duck svg{transition:transform .17s ease-in-out;transform-origin:50% 50%}
-#duck.right svg{transform:rotateY(180deg)}
+/* Bebek 3D: rig rotateY bervolume (muka depan, inti oker, muka belakang tercermin) */
+#duck{perspective:520px}
+#duck .duck-rig,#duck .duck-swoop,#duck .duck-antic{position:relative;transform-style:preserve-3d;transform-origin:50% 100%}
+#duck .duck-rig{transition:transform .42s cubic-bezier(.65,0,.35,1)}
+#duck.right .duck-rig{transform:rotateY(180deg)}
+#duck svg.duck-front{position:relative;display:block;transform:translateZ(5px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#duck svg.duck-back{position:absolute;inset:0;transform:rotateY(180deg) translateZ(5px) scaleX(-1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#duck svg.duck-core{position:absolute;inset:0;transform:translateZ(var(--z,0));filter:brightness(.72) sepia(.85) saturate(2.4) hue-rotate(-14deg)}
+#duck svg>ellipse{display:none}
+#duck .duck-floor{position:absolute;left:14%;right:14%;bottom:1%;height:7%;border-radius:50%;background:radial-gradient(closest-side,#4a381e4d,transparent);transition:transform .25s,opacity .25s}
+#duck.travelling .duck-floor{transform:scale(.55);opacity:.4}
+#duck .duck-front :is(path,circle,ellipse){pointer-events:visiblePainted;cursor:pointer}
+#duck-fx{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.dfx{position:absolute;margin:-10px 0 0 -10px;font:700 20px/1 'Fraunces',Georgia,serif;color:#d99024;text-shadow:0 1px 0 #fff8}
+.dfx svg{width:18px;height:auto;display:block}
 #duck ellipse[cy="148"]{transition:opacity .14s}
 .travelling ellipse[cy="148"]{opacity:0}
 .travelling .foot{animation-duration:.19s}
@@ -211,7 +221,7 @@ html:not(.dark) .fly{display:none}
  .portrait{width:min(60vw,280px);min-width:0}
  .plane{left:-27%;top:1%;width:45%}
  
- .scroll{bottom:20px}.leaf{opacity:.55}.ambience{mask-image:linear-gradient(transparent 43%,black 60%)}
+ .leaf{opacity:.55}.ambience{mask-image:linear-gradient(transparent 43%,black 60%)}
  .bio,.contact{gap:58px}.skills{padding:0;border:0}
  .category{grid-template-columns:42% 1fr}
  .grid{gap:58px;margin-top:65px}.details{padding:23px}h3{font-size:28px}
@@ -243,8 +253,6 @@ footer.wrap{background:var(--paper);border-radius:40px;padding:10px 25px;positio
 .projects h2{width:fit-content;text-shadow:0 0 24px var(--paper);margin-bottom:0}
 .projects .grid{margin-top:86px;align-items:stretch}
 .stops{position:absolute;inset:0;pointer-events:none}
-.stop{height:100svh;scroll-snap-stop:always}
-.projects.pinned{height:400svh}
 .card{transition:transform .6s cubic-bezier(.2,.8,.24,1),box-shadow .55s,border-color .55s;box-shadow:0 15px 40px #19261926}
 .art{aspect-ratio:16/9;overflow:hidden;background:var(--faint);border-bottom:1px solid var(--line)}
 .art img{display:block;width:100%;height:100%;object-fit:cover}
@@ -259,7 +267,6 @@ footer.wrap{background:var(--paper);border-radius:40px;padding:10px 25px;positio
 .card .links{margin-top:0}
 .projects:not(.pinned) .block{position:relative}
 .projects:not(.pinned) .stops{display:none}
-.projects:not(.pinned){scroll-snap-align:start}
 #duck{position:fixed;will-change:transform;transform-origin:50% 100%;left:0;top:0}
 #duck.travelling .waddle{animation-play-state:paused}
 #duck.travelling .wing{animation:duckFlight .125s infinite ease-in-out alternate}
@@ -292,8 +299,6 @@ footer.wrap{background:var(--paper);border-radius:40px;padding:10px 25px;positio
  .category .tag{font-size:13px;padding-inline:9px}
  .projects .block{padding:54px 0 10vh}
  .projects .grid{gap:clamp(105px,19svh,215px);margin-top:70px}
- .card{scroll-snap-align:center;scroll-snap-stop:always}
- .card:first-child{scroll-snap-align:none}
  .card:last-child{margin-bottom:9vh}
  .projects .grid .card.here{transform:none}
  .contact form{gap:11px}
@@ -313,7 +318,6 @@ footer.wrap{background:var(--paper);border-radius:40px;padding:10px 25px;positio
  .projects .block{max-width:1120px}
  .stage{padding:32px 0 90px}
 }
-@media(max-height:630px){html{scroll-snap-type:y proximity}}
 
 /* Catatan perjalanan: kertas, tinta, dan lanskap di bawah hero. */
 :root{--vellum:#fff9e9;--page-edge:#d8c9a5;--art-ink:#526648;--art-leaf:#779269;--art-soft:#c8d2a6;--art-gold:#bc914e;--art-haze:#dce5ce;--art-cloud:#f3f1d9}
@@ -349,11 +353,15 @@ footer.wrap{background:var(--paper);border-radius:40px;padding:10px 25px;positio
 .projects h2{font-size:clamp(38px,4vw,58px);text-shadow:none;margin:7px 0 0}
 .route-sketch{width:35%;max-width:340px;height:auto;color:var(--art-ink);flex:none}
 .projects .grid{gap:25px;margin-top:51px;align-items:stretch}
-.projects .card{--print-tilt:-.65deg;position:relative;background:var(--vellum);padding:13px 13px 0;border:0;border-radius:2px;outline:1px solid var(--page-edge);box-shadow:0 9px 20px #182d231c;overflow:visible;transform:rotate(var(--print-tilt));transition:transform .26s ease,box-shadow .26s ease,outline-color .26s ease}
+.projects .card{--print-tilt:-.65deg;position:relative;background:var(--vellum);padding:13px 13px 0;border:0;border-radius:2px;outline:1px solid var(--page-edge);box-shadow:0 9px 20px #182d231c;overflow:visible;transform-origin:50% 100%;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--print-tilt));transition:transform .26s ease,box-shadow .26s ease,outline-color .26s ease}
+.projects .card.tilting{transition:transform .1s ease-out,box-shadow .26s ease,outline-color .26s ease}
+.projects .card:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#fff6dc,transparent 58%);opacity:0;transition:opacity .25s}
+.projects .card.tilting:before{opacity:.38}
+:root.dark .projects .card.tilting:before{opacity:.12}
 .projects .card:nth-child(2){--print-tilt:.65deg}
 .projects .card:nth-child(3){--print-tilt:-.35deg}
 .projects .card:after{content:"";position:absolute;inset:auto 5px -5px;height:4px;border:1px solid var(--page-edge);border-top:0;background:var(--vellum);z-index:-1}
-.projects .card.here{transform:rotate(0);outline-color:var(--green);border:0;box-shadow:0 11px 25px #182d2328}
+.projects .card.here{--print-tilt:0deg;outline-color:var(--green);border:0;box-shadow:0 11px 25px #182d2328}
 .print-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:34px;margin:0 1px 11px;pointer-events:none;color:var(--art-ink)}
 .print-heading span{font-size:9px;font-weight:700;letter-spacing:.14em;line-height:1.3;text-transform:uppercase;white-space:nowrap}
 .print-mark{width:76px;height:32px;flex:none}
@@ -590,7 +598,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .hero .portrait .frame,.hero .portrait .halo{border-radius:42% 42% 10% 10% / 27% 27% 8% 8%}
 .hero .portrait .portraitSky{display:none}
 .hero .portrait #avatar{object-fit:contain;object-position:50% 50%;mask-image:none;-webkit-mask-image:none}
-#duck{opacity:0}
 </style>
 
 <style id="windmerge-style">
@@ -742,7 +749,6 @@ html:not(.full-motion) #duck :is(.head,.eye){animation:none!important}
    </svg>
   </figure>
  </div>
- <a class="scroll" href="#tentang" aria-label="Gulir ke tentang saya"><svg class="icon"><use href="#arrow"/></svg></a>
 </section>
 <div class="bio-page" id="tentang">
  <svg class="chapter-ground" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--art-haze)" d="M0 105Q160 44 333 116T675 108Q836 56 1040 117T1440 92V250H0Z"/><path fill="var(--art-soft)" opacity=".47" d="M0 167Q200 117 388 178T806 169Q1045 102 1440 169V250H0Z"/><g fill="none" stroke="currentColor" stroke-width="1" opacity=".3"><path d="M0 128q172-49 337 5m674 26q177-44 429-18M110 213l8-47 9 43m-11-30-14-10m16 18 15-19M1238 224q6-42 29-75m-25 54 27-18m-19 5-4-27M1293 235l4-65m-2 39-17-20m19 9 12-19"/><path d="M0 232q269-24 435 3m605-8q201-14 400 6"/></g></svg>
@@ -1048,6 +1054,31 @@ document.querySelectorAll('.reveal').forEach(element => reveal.observe(element))
 
 // Enam titik tujuan di layar. Perubahan tujuan selalu berangkat dari posisi terakhir.
 const duck = $('#duck');
+// Rig 3D: salinan SVG menjadi muka belakang (dicerminkan) dan lapisan inti oker untuk ketebalan saat berputar.
+const duckFront = duck.querySelector('svg');
+duckFront.classList.add('duck-front');
+const duckRig = document.createElement('div'), swoopEl = document.createElement('div'), anticEl = document.createElement('div');
+duckRig.className = 'duck-rig'; swoopEl.className = 'duck-swoop'; anticEl.className = 'duck-antic';
+duck.insertBefore(duckRig, duckFront);
+duckRig.append(swoopEl); swoopEl.append(anticEl);
+const duckCopy = (cls, z) => {
+  const c = duckFront.cloneNode(true);
+  const defs = c.querySelector('defs'); if (defs) defs.remove();
+  c.classList.remove('duck-front'); c.classList.add(cls);
+  if (z !== undefined) c.style.setProperty('--z', z + 'px');
+  return c;
+};
+[-3.6, -1.2, 1.2, 3.6].forEach(z => anticEl.append(duckCopy('duck-core', z)));
+anticEl.append(duckCopy('duck-back'), duckFront);
+const duckFloor = document.createElement('span'); duckFloor.className = 'duck-floor'; duck.prepend(duckFloor);
+function swoopTurn(right) {
+  if (motionLimited() || !swoopEl.animate) return;
+  swoopEl.animate([
+    { transform: 'translateY(0) rotateX(0deg) rotateZ(0deg)' },
+    { offset: .5, transform: 'translateY(-8%) rotateX(10deg) rotateZ(' + (right ? 8 : -8) + 'deg)' },
+    { transform: 'translateY(0) rotateX(0deg) rotateZ(0deg)' }
+  ], { duration: 420, easing: 'cubic-bezier(.65,0,.35,1)' });
+}
 // Pose SVG mengikuti perubahan fase, terpisah dari jam gulir.
 const duckParts = [...duck.querySelectorAll('.waddle,.head,.wing,.duck-far-wing,.duck-scarf,.foot')];
 let duckPose='', duckQuiet=0, duckMovedAt=0;
@@ -1121,7 +1152,7 @@ for(let text; (text=textWalker.nextNode());) {
 function measure() {
   const block = $('.projects .block');
   const vh = document.documentElement.clientHeight;
-  const wide = !narrow.matches && block.offsetHeight<=vh+2;
+  const wide = false; // Tanpa pin: kartu mengikuti gulir bawaan.
   projectsSection.classList.toggle('pinned',wide);
   const top = node => node.getBoundingClientRect().top + scrollY;
   // offsetTop tidak dipengaruhi gerakan masuk maupun efek sorotan kartu.
@@ -1135,18 +1166,16 @@ function measure() {
   const pTop=top(projectsSection), cTop=top($('.contact-page'));
   const vw=document.documentElement.clientWidth;
   const mid = element => element.x + element.w*.84;
-  // Grid 2x2 (761–1120px) yang tidak dipin: baris atas di awal dan baris bawah di akhir rentang gulir
-  // bebas section ini, karena scroll-snap mandatory menolak posisi di luar rentang tersebut.
-  const rows=!wide && !narrow.matches && cards.some(card=>box(card).y!==box(cards[0]).y);
-  const freeScroll=Math.max(0,projectsSection.offsetHeight-vh), rowStep=Math.min(64,freeScroll/3);
+  // Titik kartu dibagi rata sepanjang rentang gulir alami section project.
+  const spreadStart=pTop-vh*.25, spreadLen=Math.max(0,block.offsetHeight-vh)+vh*.45;
   resting=[
-    {at:0,x:hero.x+hero.w*.52,y:hero.y+hero.h*.64,s:.62},
+    {at:0,x:hero.x+hero.w*.12,y:hero.y+hero.h*.99,s:.55},
     {at:bio.y,x:mid(skills),y:skills.y-bio.y+(narrow.matches?34:14),s:.64},
     ...cards.map((card,i)=>{
       const q=box(card), marker=$('.stops').children[i];
       const y=wide ? q.y-box(block).y : q.y;
       const at=wide ? top(marker) : narrow.matches ? (i===0 ? pTop : q.y-(vh-q.h)/2)
-        : rows ? pTop+(i<2 ? rowStep*i : freeScroll-rowStep*(3-i)) : pTop+i*Math.max(55,(block.offsetHeight-vh)/2);
+        : spreadStart+spreadLen*i/3;
       return {at,x:narrow.matches && i===1 ? q.x+q.w*.16 : mid(q),y:(wide ? y : y-at)+(wide ? 1 : 9),s:wide ? Math.min(.55, .082*vh/duck.offsetHeight) : .62};
     }),
     {at:cTop,x:mid(box($('.contact'))),y:top($('.contact'))-cTop+14,s:.67}
@@ -1284,7 +1313,10 @@ function update(now) {
   }
   const tx=x-layout.duckW/2;
   const ty=foot-layout.duckH;
-  if (!limited && lastX!==null && Math.abs(x-lastX)>.35 && Math.abs(dx)>95) duck.classList.toggle('right',x>lastX);
+  if (!limited && lastX!==null && Math.abs(x-lastX)>.35 && Math.abs(dx)>95) {
+    const faceRight=x>lastX;
+    if (faceRight!==duck.classList.contains('right')) { duck.classList.toggle('right',faceRight); swoopTurn(faceRight); }
+  }
   if (i===0 && t<.12) duck.classList.remove('right');
   lastX=x;
   const flying=!limited && (controlled || Math.abs(speed)>.018 || arc>.035);
@@ -1292,7 +1324,7 @@ function update(now) {
   actDuck(now,track-before,controlled,limited);
   duck.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+scale+') rotate('+tilt+'deg)';
   duck.style.visibility='visible';
-  const reveal=clamp((track-(narrow.matches?layout.heroRevealAt:0))/Math.min(96,layout.height*.12),0,1);
+  const reveal=1; // Bebek tampil sejak hero, tidak menunggu gulir.
   const bounds=duck.getBoundingClientRect();
   const overText=flying && flightText.some(range=>[...range.getClientRects()].some(r=>
     r.width>0 && r.height>0 && r.bottom>bounds.top+bounds.height*.1 &&
@@ -1314,46 +1346,6 @@ function update(now) {
   // Satu bingkai akhir mengembalikan pose diam setelah mendarat.
   if (controlled || glide || sceneryTrack!==target || duckInk!==inkTarget) schedule();
 }
-// Satu gestur roda memilih satu tujuan. Sentuhan dan papan ketik tetap memakai scroll-snap bawaan.
-let wheelSum=0, lastWheel=0, wheelDirection=0, wheelTaken=false;
-addEventListener('wheel', event => {
-  if (!resting.length || event.ctrlKey || event.metaKey || event.shiftKey ||
-      Math.abs(event.deltaX)>=Math.abs(event.deltaY) || innerHeight<630 ||
-      (!narrow.matches && !projectsSection.classList.contains('pinned'))) return;
-  const direction=Math.sign(event.deltaY);
-  const now=performance.now();
-  const turning=direction!==wheelDirection;
-  const gap=now-lastWheel;
-  const field=event.target.closest('textarea');
-  if(field && (direction>0 ? field.scrollTop+field.clientHeight<field.scrollHeight-1 : field.scrollTop>1))return;
-  if(gap>PACE.gestureGapMs){wheelSum=0;wheelTaken=false;}
-  lastWheel=now;
-  const flightDirection=glide ? Math.sign(glide.end-glide.origin) : 0;
-  if((!turning && wheelTaken) || (glide && direction===flightDirection)){
-    wheelSum=0;
-    wheelDirection=direction;
-    wheelTaken=true;
-    event.preventDefault();
-    return;
-  }
-  const index=glide ? (direction>0
-    ? resting.findLastIndex(stop=>stop.at<=scrollY)
-    : resting.findIndex(stop=>stop.at>=scrollY)) : current;
-  if(index<0)return;
-  const element=[$('.hero'),$('.bio-page'),...cards,$('.contact-page')][index];
-  const rect=element.getBoundingClientRect();
-  if(rect.height>innerHeight+3 && (direction>0 ? rect.bottom>innerHeight+3 : rect.top<-3))return;
-  const next=glide ? clamp(index+direction,0,resting.length-1) : index+direction;
-  if(!resting[next])return;
-  event.preventDefault();
-  if(Math.sign(wheelSum)!==direction)wheelSum=0;
-  wheelSum+=event.deltaY*(event.deltaMode===1?18:event.deltaMode===2?innerHeight:1);
-  if(Math.abs(wheelSum)<PACE.wheelThreshold)return;
-  wheelSum=0;
-  wheelDirection=direction;
-  wheelTaken=true;
-  goToStop(next);
-},{passive:false});
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',measure);
 document.fonts.ready.then(measure);
@@ -1374,6 +1366,178 @@ $('#motion').onclick = () => {
   document.documentElement.classList.toggle('full-motion');
   syncMotion();
 };
+
+// ===== Aksi iseng bebek saat halaman diam (6 rutinitas, diacak tanpa pengulangan beruntun) =====
+const duckFx = document.createElement('div'); duckFx.id = 'duck-fx'; duckFx.setAttribute('aria-hidden', 'true'); document.body.append(duckFx);
+const FX_FEATHER = '<svg viewBox="0 0 12 26"><path d="M6 25C1 17 1 7 6 1c5 6 5 16 0 24Z" fill="#f4cf5c"/><path d="M6 25V4" stroke="#c99627"/></svg>';
+const FX_DROP = '<svg viewBox="0 0 14 20"><path d="M7 0C9 6 14 10 14 13.5A7 7 0 0 1 0 13.5C0 10 5 6 7 0Z" fill="#a8d8e8"/></svg>';
+let anticAnims = [], anticBag = [], lastAntic = '', idleTimer = 0, anticToken = 0;
+const anticParts = sel => [...anticEl.querySelectorAll(sel)];
+function play(el, frames, opts) { if (!el || !el.animate) return; const a = el.animate(frames, opts); anticAnims.push(a); }
+function playAll(sel, frames, opts) { anticParts(sel).forEach(el => play(el, frames, opts)); }
+function duckBurst(glyphs, n, o = {}) {
+  const r = duckFront.getBoundingClientRect();
+  const x0 = r.left + r.width * (duck.classList.contains('right') ? .62 : .38), y0 = r.top + r.height * (o.y || .25);
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement('span');
+    const g = glyphs[i % glyphs.length];
+    el.className = 'dfx';
+    if (g.charAt(0) === '<') el.innerHTML = g; else el.textContent = g;
+    el.style.left = x0 + 'px'; el.style.top = y0 + 'px';
+    if (o.color) el.style.color = o.color;
+    duckFx.append(el);
+    const sp = Math.random() - .5;
+    let frames;
+    if (o.kind === 'pop') {
+      const ang = -Math.PI / 2 + sp * 3, d = 50 + Math.random() * 40;
+      frames = [{ transform: 'translate(0,0) scale(.3)', opacity: 0 }, { offset: .2, opacity: 1 },
+        { transform: 'translate(' + Math.cos(ang) * d + 'px,' + Math.sin(ang) * d + 'px) scale(1.1) rotate(' + sp * 300 + 'deg)', opacity: 0 }];
+    } else if (o.kind === 'fling') {
+      const side = i % 2 ? 1 : -1;
+      frames = [{ transform: 'translate(0,0) rotate(0)', opacity: 0 }, { offset: .15, opacity: 1 },
+        { offset: .5, transform: 'translate(' + side * (40 + Math.random() * 30) + 'px,' + (-20 - Math.random() * 20) + 'px) rotate(' + side * 120 + 'deg)' },
+        { transform: 'translate(' + side * (60 + Math.random() * 30) + 'px,40px) rotate(' + side * 260 + 'deg)', opacity: 0 }];
+    } else if (o.kind === 'alert') {
+      frames = [{ transform: 'translate(0,-10px) scale(0)', opacity: 0 }, { offset: .25, transform: 'translate(0,-30px) scale(1.5)', opacity: 1 },
+        { offset: .7, transform: 'translate(0,-30px) scale(1)', opacity: 1 }, { transform: 'translate(0,-38px) scale(1)', opacity: 0 }];
+    } else {
+      frames = [{ transform: 'translate(0,0) scale(.6)', opacity: 0 }, { offset: .25, opacity: 1 },
+        { transform: 'translate(' + (sp * 50 + (o.drift || 0) * i) + 'px,' + (-70 - Math.random() * 40) + 'px) scale(1.25)', opacity: 0 }];
+    }
+    const a = el.animate(frames, { duration: o.duration || 1200, delay: (o.delay || 0) + i * (o.stagger || 70), easing: 'cubic-bezier(.2,0,0,1)', fill: 'both' });
+    anticAnims.push(a);
+    a.onfinish = () => el.remove();
+  }
+}
+const ANTICS = {
+  flip() {
+    play(anticEl, [
+      { transform: 'translateY(0) scale(1,1) rotate(0deg)', transformOrigin: '50% 60%' },
+      { offset: .18, transform: 'translateY(0) scale(1.24,.72) rotate(0deg)', transformOrigin: '50% 60%' },
+      { offset: .42, transform: 'translateY(-85%) scale(.9,1.12) rotate(-180deg)', transformOrigin: '50% 60%' },
+      { offset: .66, transform: 'translateY(-55%) scale(1,1) rotate(-360deg)', transformOrigin: '50% 60%' },
+      { offset: .84, transform: 'translateY(0) scale(1.2,.8) rotate(-360deg)', transformOrigin: '50% 60%' },
+      { transform: 'translateY(0) scale(1,1) rotate(-360deg)', transformOrigin: '50% 60%' }
+    ], { duration: 1300, easing: 'ease-in-out' });
+    playAll('.wing', [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-62deg)' }], { duration: 110, iterations: 10, direction: 'alternate', delay: 260 });
+    duckBurst(['★', '✦', FX_FEATHER], 8, { kind: 'pop', delay: 520, stagger: 40 });
+    return 1450;
+  },
+  patrol() {
+    const walk = [0, -18, -36, -60, -88, -95, -95, -95, -88, -60, -30, 0];
+    const roll = [0, -8, 8, -8, 6, -38, -22, -38, 0, -6, 6, 0];
+    play(anticEl, walk.map((x, k) => ({ offset: k / (walk.length - 1), transform: 'translateX(' + x + 'px) rotate(' + roll[k] + 'deg)' })), { duration: 2300, easing: 'ease-in-out' });
+    playAll('.foot', [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-26deg) translateY(-3px)' }], { duration: 170, iterations: 12, direction: 'alternate' });
+    return 2400;
+  },
+  shake() {
+    playAll('.head', [{ transform: 'rotate(0deg)' }, { offset: .2, transform: 'rotate(16deg)' }, { offset: .8, transform: 'rotate(16deg)' }, { transform: 'rotate(0deg)' }], { duration: 700 });
+    const fr = [{ offset: 0, transform: 'rotate(0deg) scale(1)' }];
+    for (let k = 1; k <= 8; k++) fr.push({ offset: .3 + k * .045, transform: 'rotate(' + (k % 2 ? 20 : -20) + 'deg) scale(1)' });
+    fr.push({ offset: .8, transform: 'rotate(0deg) scale(1.14)' }, { offset: 1, transform: 'rotate(0deg) scale(1)' });
+    play(anticEl, fr, { duration: 1700, easing: 'linear' });
+    duckBurst([FX_FEATHER, FX_DROP], 8, { kind: 'fling', delay: 560, stagger: 45, y: .5 });
+    return 1800;
+  },
+  snooze() {
+    playAll('.head', [
+      { transform: 'rotate(0deg) translateY(0)' }, { offset: .15, transform: 'rotate(-18deg) translateY(4px)' },
+      { offset: .7, transform: 'rotate(-18deg) translateY(4px)' }, { offset: .75, transform: 'rotate(6deg) translateY(-3px)' }, { transform: 'rotate(0deg) translateY(0)' }
+    ], { duration: 3000 });
+    playAll('.eye', [{ transform: 'scaleY(1)' }, { offset: .12, transform: 'scaleY(.1)' }, { offset: .7, transform: 'scaleY(.1)' }, { offset: .74, transform: 'scaleY(1.3)' }, { transform: 'scaleY(1)' }], { duration: 3000 });
+    duckBurst(['z', 'Z', 'Z'], 3, { delay: 350, stagger: 480, duration: 1500, drift: 10, color: '#526648' });
+    duckBurst(['!'], 1, { kind: 'alert', delay: 2150, duration: 900, color: '#c0392b' });
+    play(anticEl, [
+      { transform: 'translateY(0) scale(1,1)' }, { offset: .72, transform: 'translateY(0) scale(1.06,.94)' },
+      { offset: .8, transform: 'translateY(-45%) scale(.92,1.1)' }, { offset: .9, transform: 'translateY(0) scale(1.15,.85)' }, { transform: 'translateY(0) scale(1,1)' }
+    ], { duration: 3000, easing: 'ease-in-out' });
+    return 3100;
+  },
+  dance() {
+    const fr = [];
+    for (let k = 0; k <= 8; k++) fr.push({ offset: k / 8, transform: k % 2 ? 'translateY(-12%) rotate(' + (k % 4 === 1 ? 10 : -10) + 'deg)' : 'translateY(0) rotate(0deg) scale(1.05,.95)' });
+    fr[8].transform = 'translateY(0) rotate(0deg) scale(1,1)';
+    play(anticEl, fr, { duration: 2400, easing: 'ease-in-out' });
+    playAll('.duck-scarf', [{ transform: 'rotate(-25deg)' }, { transform: 'rotate(25deg)' }], { duration: 300, iterations: 8, direction: 'alternate' });
+    playAll('.wing', [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-50deg)' }], { duration: 150, iterations: 16, direction: 'alternate' });
+    duckBurst(['♪', '♫'], 6, { stagger: 320, duration: 1400, drift: 6 });
+    return 2500;
+  },
+  lookout() {
+    play(anticEl, [
+      { transform: 'scale(1,1) rotateY(0deg)' }, { offset: .15, transform: 'scale(.88,1.2) rotateY(0deg)' },
+      { offset: .35, transform: 'scale(.88,1.2) rotateY(-40deg)' }, { offset: .55, transform: 'scale(.88,1.2) rotateY(40deg)' },
+      { offset: .7, transform: 'scale(.88,1.2) rotateY(0deg)' }, { offset: .92, transform: 'scale(.88,1.2) rotateY(0deg)' }, { transform: 'scale(1,1) rotateY(0deg)' }
+    ], { duration: 2600, easing: 'ease-in-out' });
+    playAll('.wing', [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-72deg)' }], { duration: 220, iterations: 6, direction: 'alternate', delay: 1850 });
+    duckBurst(['✦'], 2, { kind: 'pop', delay: 1900 });
+    return 2700;
+  }
+};
+function stopAntics() { anticAnims.forEach(a => a.cancel()); anticAnims = []; duckFx.replaceChildren(); anticToken++; }
+function pickAntic() {
+  if (!anticBag.length) {
+    anticBag = Object.keys(ANTICS).sort(() => Math.random() - .5);
+    if (anticBag[0] === lastAntic) anticBag.push(anticBag.shift());
+  }
+  return (lastAntic = anticBag.shift());
+}
+function runAntic() {
+  if (motionLimited() || glide || duck.classList.contains('travelling') || document.hidden) return scheduleIdle();
+  stopAntics();
+  const token = anticToken;
+  const ms = ANTICS[pickAntic()]();
+  setTimeout(() => { if (token === anticToken) scheduleIdle(); }, ms);
+}
+function scheduleIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(runAntic, 2500 + Math.random() * 2000); }
+addEventListener('scroll', () => { if (anticAnims.length) stopAntics(); scheduleIdle(); }, { passive: true });
+duck.addEventListener('click', () => { clearTimeout(idleTimer); runAntic(); });
+scheduleIdle();
+
+// ===== Kartu pos 2.5D: miring mengikuti kursor dengan kilau kertas hangat =====
+if (matchMedia('(hover: hover)').matches) {
+  let tiltCard = null;
+  const untilt = card => { card.classList.remove('tilting'); ['--rx', '--ry', '--mx', '--my'].forEach(v => card.style.removeProperty(v)); };
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest ? e.target.closest('.projects .card') : null;
+    if (tiltCard && tiltCard !== card) untilt(tiltCard);
+    tiltCard = card;
+    if (!card || motionLimited()) return;
+    const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    card.classList.add('tilting');
+    card.style.setProperty('--ry', ((px - .5) * 8).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((.5 - py) * 7).toFixed(2) + 'deg');
+    card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+  }, { passive: true });
+}
+
+// ===== Buku pop-up: bab dan potongan kertas berdiri dari lipatan bawah saat masuk layar =====
+if (!motionLimited() && 'IntersectionObserver' in window) {
+  const unfold = (el, delay) => el.animate([
+    { transform: 'perspective(1100px) rotateX(-26deg)', opacity: 0, filter: 'drop-shadow(0 18px 16px #182d2333)' },
+    { opacity: 1, filter: 'drop-shadow(0 0 0 #182d2300)' }
+  ], { duration: 900, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+  const popTargets = [...document.querySelectorAll('.bio, .pressed-sprig, .route-sketch, .projects .card, .letter-scene, .contact form')];
+  const popIo = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      const el = entry.target;
+      popIo.unobserve(el);
+      el.style.removeProperty('opacity');
+      const cardIndex = cards.indexOf(el);
+      unfold(el, cardIndex >= 0 ? cardIndex * 110 : 0);
+    }
+  }, { threshold: .18 });
+  popTargets.forEach(el => {
+    if (el.getBoundingClientRect().top > innerHeight) el.style.opacity = '0';
+    if (!el.style.transformOrigin) el.style.transformOrigin = '50% 100%';
+    popIo.observe(el);
+  });
+  // Halaman pertama diorama: bingkai potret dan padang rumput berdiri saat dimuat.
+  [$('.portrait'), $('.field'), $('.castle')].forEach((el, i) => el && el.animate([
+    { transform: 'perspective(1100px) rotateX(-30deg)', opacity: 0 }, { opacity: 1 }
+  ], { duration: 1000, delay: 150 + i * 120, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards', composite: 'replace' }));
+}
 syncMotion();
 </script>
 </body>
