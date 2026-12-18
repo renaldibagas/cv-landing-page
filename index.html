@@ -353,8 +353,8 @@ footer.wrap{background:var(--paper);border-radius:40px;padding:10px 25px;positio
 .projects h2{font-size:clamp(38px,4vw,58px);text-shadow:none;margin:7px 0 0}
 .route-sketch{width:35%;max-width:340px;height:auto;color:var(--art-ink);flex:none}
 .projects .grid{gap:25px;margin-top:51px;align-items:stretch}
-.projects .card{--print-tilt:-.65deg;position:relative;background:var(--vellum);padding:13px 13px 0;border:0;border-radius:2px;outline:1px solid var(--page-edge);box-shadow:0 9px 20px #182d231c;overflow:visible;transform-origin:50% 100%;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--print-tilt));transition:transform .26s ease,box-shadow .26s ease,outline-color .26s ease}
-.projects .card.tilting{transition:transform .1s ease-out,box-shadow .26s ease,outline-color .26s ease}
+.projects .card{--print-tilt:-.65deg;position:relative;background:var(--vellum);padding:13px 13px 0;border:0;border-radius:2px;outline:1px solid var(--page-edge);box-shadow:0 9px 20px #182d231c;overflow:visible;transform-origin:50% 100%;transform:rotate(var(--print-tilt));transition:transform .26s ease,box-shadow .26s ease,outline-color .26s ease}
+.projects .card.tilting{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--print-tilt));transition:transform .1s ease-out,box-shadow .26s ease,outline-color .26s ease}
 .projects .card:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#fff6dc,transparent 58%);opacity:0;transition:opacity .25s}
 .projects .card.tilting:before{opacity:.38}
 :root.dark .projects .card.tilting:before{opacity:.12}
@@ -1175,11 +1175,23 @@ function measure() {
       const q=box(card), marker=$('.stops').children[i];
       const y=wide ? q.y-box(block).y : q.y;
       const at=wide ? top(marker) : narrow.matches ? (i===0 ? pTop : q.y-(vh-q.h)/2)
-        : spreadStart+spreadLen*i/3;
+        : pTop+i; // hanya dipakai tautan navigasi (#project)
       return {at,x:narrow.matches && i===1 ? q.x+q.w*.16 : mid(q),y:(wide ? y : y-at)+(wide ? 1 : 9),s:wide ? Math.min(.55, .082*vh/duck.offsetHeight) : .62};
     }),
     {at:cTop,x:mid(box($('.contact'))),y:top($('.contact'))-cTop+14,s:.67}
   ];
+  // Tempat hinggap dalam koordinat dokumen: saat hinggap, bebek terkunci ke elemennya walau halaman digulir.
+  const edge = p => Object.assign(p, { x: clamp(p.x, duck.offsetWidth * .5, vw - duck.offsetWidth * .5) });
+  const contactBox = box($('.contact'));
+  const heroPerch = edge({ x: hero.x + hero.w * .12, y: hero.y + hero.h * .99, s: .55, name: 'hero' });
+  const bioPerch = edge({ x: mid(skills), y: skills.y + (narrow.matches ? 34 : 14), s: .64, name: 'bio' });
+  cardPerches = cards.map((card, k) => { const q = box(card); return edge({ x: narrow.matches && k === 1 ? q.x + q.w * .16 : mid(q), y: q.y + 9, s: .62, card: k, top: q.y, name: 'card' + k }); });
+  const contactPerch = edge({ x: mid(contactBox), y: contactBox.y + 14, s: .67, name: 'contact' });
+  bands = narrow.matches
+    ? [{ top: 0, perch: heroPerch }, { top: bio.y, perch: bioPerch },
+       ...cardPerches.map(p => ({ top: p.top - vh * .15, perch: p })), { top: cTop, perch: contactPerch }]
+    : [{ top: 0, perch: heroPerch }, { top: bio.y, perch: bioPerch }, { top: pTop, perch: 'cards' }, { top: cTop, perch: contactPerch }];
+  if (!fl.flying && fl.band >= 0) { const p = perchFor(fl.band); fl.target = p; fl.x = p.x; fl.y = p.y; fl.s = p.s; }
   // Ukur tata letak hanya saat ukuran konten atau layar berubah.
   layout={width:vw,height:vh,heroW:hero.w,heroH:hero.h,duckW:duck.offsetWidth,duckH:duck.offsetHeight,
           heroRevealAt:Math.max(0,Math.ceil($('.hero').getBoundingClientRect().height-vh)),
@@ -1255,7 +1267,62 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>{
     goToStop(index,heading,end);
   });
 });
-// Posisi gulir menentukan fase penerbangan. Tidak ada timer lompatan setelah snap.
+// ===== Penerbangan bebek berbasis waktu (bukan digosok scrollY) =====
+// Saat pengguna menggulir, bebek memilih tempat hinggap berikutnya di arah gulir, terbang lebih dulu, lalu menunggu.
+let bands = [], cardPerches = [], preferredCard = 0, scrollDir = 0, lastScrollTop = null;
+const fl = { x: null, y: null, s: .55, vx: 0, vy: 0, flying: false, target: null, band: -1, p0: null, v0: null, start: 0, dur: 0, lift: 0 };
+function perchFor(b) { const band = bands[b]; return band.perch === 'cards' ? cardPerches[preferredCard] : band.perch; }
+function pickBand(probe) { let b = 0; while (b < bands.length - 1 && probe >= bands[b + 1].top) b++; return b; }
+function highlightCard(p) { cards.forEach((card, k) => card.classList.toggle('here', p.card === k)); }
+function flyTo(p, now) {
+  if (!p || fl.target === p) return;
+  fl.target = p;
+  highlightCard(p);
+  if (fl.x === null || motionLimited()) {
+    fl.x = p.x; fl.y = p.y; fl.s = p.s; fl.vx = fl.vy = 0;
+    if (fl.flying) { fl.flying = false; duck.classList.remove('travelling'); setDuckPose(''); }
+    return;
+  }
+  const dist = Math.hypot(p.x - fl.x, p.y - fl.y);
+  const retarget = fl.flying;
+  fl.p0 = { x: fl.x, y: fl.y, s: fl.s };
+  fl.v0 = { x: fl.vx, y: fl.vy };
+  fl.start = now;
+  fl.dur = clamp(520 + dist * .3, 520, 780);
+  fl.lift = Math.min(150, 40 + dist * .22) * (retarget ? .5 : 1);
+  if (!retarget) {
+    fl.flying = true;
+    duck.classList.add('travelling');
+    setDuckPose('launch');
+    if (anticAnims.length) stopAntics();
+  }
+}
+function stepFlight(now) {
+  if (!fl.flying) return;
+  const D = fl.dur / 1000, t = clamp((now - fl.start) / fl.dur, 0, 1), P = fl.target;
+  // Hermite kubik: mulai dari posisi & kecepatan saat ini (retarget mulus), mendarat dengan kecepatan nol.
+  const h00 = 2 * t * t * t - 3 * t * t + 1, h10 = t * t * t - 2 * t * t + t, h01 = -2 * t * t * t + 3 * t * t;
+  const d00 = 6 * t * t - 6 * t, d10 = 3 * t * t - 4 * t + 1, d01 = -6 * t * t + 6 * t;
+  const arc = 4 * t * (1 - t), dArc = 4 * (1 - 2 * t);
+  fl.x = h00 * fl.p0.x + h10 * D * fl.v0.x + h01 * P.x;
+  fl.y = h00 * fl.p0.y + h10 * D * fl.v0.y + h01 * P.y - fl.lift * arc;
+  fl.vx = (d00 * fl.p0.x + d10 * D * fl.v0.x + d01 * P.x) / D;
+  fl.vy = (d00 * fl.p0.y + d10 * D * fl.v0.y + d01 * P.y - fl.lift * dArc) / D;
+  fl.s = fl.p0.s + (P.s - fl.p0.s) * t * t * (3 - 2 * t) + .06 * arc;
+  if (t >= 1) {
+    fl.flying = false; fl.vx = fl.vy = 0; fl.x = P.x; fl.y = P.y; fl.s = P.s;
+    duck.classList.remove('travelling');
+    setDuckPose('land');
+    scheduleIdle();
+  }
+}
+// Arahkan kursor/fokus ke kartu project: bebek pindah ke kartu itu (saat berada di bagian project).
+cards.forEach((card, k) => {
+  const pick = () => { preferredCard = k; if (bands[fl.band] && bands[fl.band].perch === 'cards') flyTo(cardPerches[k], performance.now()), schedule(); };
+  card.addEventListener('pointerenter', pick);
+  card.addEventListener('focusin', pick);
+});
+// Posisi bebek ditentukan penerbangan berbasis waktu; gulir hanya memilih tujuan.
 function update(now) {
   frameId=0;
   const limited=motionLimited();
@@ -1272,59 +1339,26 @@ function update(now) {
     (target-sceneryTrack)*(1-Math.exp(-dt/PACE.backgroundFollowMs));
   if (Math.abs(target-sceneryTrack)<.25) sceneryTrack=target;
 
-  let i=0;
-  while (i<resting.length-2 && track>=resting[i+1].at) i++;
-  const from=resting[i], to=resting[i+1];
-  const t=clamp((track-from.at)/Math.max(1,to.at-from.at),0,1);
-  const active=i+Number(t>=.5);
-  if (current!==active) {
-    current=active;
-    cards.forEach((card,k)=>card.classList.toggle('here',k+2===current));
+  // Pilih tujuan dengan melihat ke depan sesuai arah gulir (80% layar saat turun, 20% saat naik).
+  if (lastScrollTop === null) lastScrollTop = target;
+  if (Math.abs(target - lastScrollTop) > .5) { scrollDir = Math.sign(target - lastScrollTop); lastScrollTop = target; }
+  if (bands.length) {
+    const probe = target + layout.height * (scrollDir > 0 ? .8 : scrollDir < 0 ? .2 : .5);
+    const band = target <= 2 ? 0 : pickBand(probe);
+    if (band !== fl.band) { fl.band = band; flyTo(perchFor(band), now); }
   }
-
-  // Lengkung berubah sesuai ruang bebas. Lintasan yang sama bisa ditelusuri mundur.
-  const arc=limited ? 0 : 4*t*(1-t);
-  const dx=to.x-from.x;
-  let scale=from.s+(to.s-from.s)*t+.055*arc;
-  const departure=i===0 && !limited ? 4*t*(1-t)*(1-t) : 0;
-  const y=from.y+(to.y-from.y)*t-Math.min(layout.height*.26,layout.heroH*.66)*departure;
-  const clearance=Math.max(0,Math.min(from.y-layout.duckH*from.s,to.y-layout.duckH*to.s)-10);
-  const lift=projectsSection.classList.contains('pinned') && i>=2 && i<=4
-    ? -12 : Math.min(layout.height*.14,48+Math.abs(dx)*.20,clearance);
-  const bend=Math.max(0,1-Math.abs(dx)/145)*Math.min(95,layout.width*.14);
-  let x=from.x+dx*t-bend*arc-Math.min(layout.width*.24,layout.heroW*.80)*departure;
-  const speed=limited ? 0 : clamp((track-before)*290/(dt*layout.height),-1,1);
-  let tilt=arc*(dx>=0?1:-1)*(t-.5)*23;
-  let foot=y-lift*arc;
-  if (i===0 && narrow.matches) {
-    // Ikuti sisi luar bingkai nyata; bergabung saat seluruh SVG aman di bawahnya.
-    const frame=$('.portrait .frame').getBoundingClientRect(), gap=9;
-    const edgeScale=Math.min(scale,Math.max(1,layout.width-frame.right-gap-6)/(layout.duckW+layout.duckH*.12));
-    const edgeX=frame.right+gap+(layout.duckW+layout.duckH*.12)*edgeScale/2;
-    const edgeFoot=clamp(frame.bottom+gap+(layout.duckH+layout.duckW*.12)*edgeScale,
-      gap+(layout.duckH+layout.duckW*.12)*edgeScale,layout.height-12);
-    const clear=foot-(layout.duckH+layout.duckW*.12)*scale-frame.bottom-gap;
-    const progress=clamp(clear/Math.min(128,layout.height*.18),0,1);
-    const join=progress*progress*(3-2*progress);
-    x=edgeX+(x-edgeX)*join;
-    foot=edgeFoot+(foot-edgeFoot)*join;
-    scale=edgeScale+(scale-edgeScale)*join;
-    tilt*=join;
+  stepFlight(now);
+  const flying = fl.flying && !limited;
+  const scale = fl.s;
+  const tilt = flying ? clamp(fl.vx / 70, -14, 14) : 0;
+  if (flying && Math.abs(fl.vx) > 60) {
+    const faceRight = fl.vx > 0;
+    if (faceRight !== duck.classList.contains('right')) { duck.classList.toggle('right', faceRight); swoopTurn(faceRight); }
   }
-  const tx=x-layout.duckW/2;
-  const ty=foot-layout.duckH;
-  if (!limited && lastX!==null && Math.abs(x-lastX)>.35 && Math.abs(dx)>95) {
-    const faceRight=x>lastX;
-    if (faceRight!==duck.classList.contains('right')) { duck.classList.toggle('right',faceRight); swoopTurn(faceRight); }
-  }
-  if (i===0 && t<.12) duck.classList.remove('right');
-  lastX=x;
-  const flying=!limited && (controlled || Math.abs(speed)>.018 || arc>.035);
-  duck.classList.toggle('travelling',flying);
-  actDuck(now,track-before,controlled,limited);
+  const tx = fl.x - layout.duckW / 2;
+  const ty = (fl.y - target) - layout.duckH;
   duck.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+scale+') rotate('+tilt+'deg)';
   duck.style.visibility='visible';
-  const reveal=1; // Bebek tampil sejak hero, tidak menunggu gulir.
   const bounds=duck.getBoundingClientRect();
   const overText=flying && flightText.some(range=>[...range.getClientRects()].some(r=>
     r.width>0 && r.height>0 && r.bottom>bounds.top+bounds.height*.1 &&
@@ -1333,7 +1367,7 @@ function update(now) {
   const inkTarget=overText ? .64 : 1;
   duckInk+=(inkTarget-duckInk)*(1-Math.exp(-dt/65));
   if(Math.abs(inkTarget-duckInk)<.005)duckInk=inkTarget;
-  duck.style.opacity=String(reveal*reveal*(3-2*reveal)*duckInk);
+  duck.style.opacity=String(duckInk);
 
   // Semua lapisan mengikuti kamera yang sama, dari kedalaman jauh ke dekat.
   const p=limited?0:sceneryTrack/layout.maxY;
@@ -1344,7 +1378,7 @@ function update(now) {
   castle.style.transform='translate3d('+(-PACE.castleXvw*p)+'vw,'+(-PACE.castleYvh*sway)+'vh,0)';
   light.style.opacity=String(entry*PACE.mistOpacity);
   // Satu bingkai akhir mengembalikan pose diam setelah mendarat.
-  if (controlled || glide || sceneryTrack!==target || duckInk!==inkTarget) schedule();
+  if (controlled || glide || fl.flying || sceneryTrack!==target || duckInk!==inkTarget) schedule();
 }
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',measure);
@@ -1489,7 +1523,7 @@ function runAntic() {
   const ms = ANTICS[pickAntic()]();
   setTimeout(() => { if (token === anticToken) scheduleIdle(); }, ms);
 }
-function scheduleIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(runAntic, 2500 + Math.random() * 2000); }
+function scheduleIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(runAntic, 2800 + Math.random() * 1700); }
 addEventListener('scroll', () => { if (anticAnims.length) stopAntics(); scheduleIdle(); }, { passive: true });
 duck.addEventListener('click', () => { clearTimeout(idleTimer); runAntic(); });
 scheduleIdle();
